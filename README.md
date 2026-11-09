@@ -17,4 +17,5 @@ Install one skill: `npx skills add moneytosms/skills --skill project-showcase`
 | Skill | What it does |
 | --- | --- |
 | [project-showcase](skills/project-showcase) | Turns a repo into a public presence: bespoke landing page, searchable usage guide, beautified README, real screenshots and clips, GitHub repo description/topics, GitHub Pages deploy. Brainstorms the concept with you first. |
+| [tuneup](skills/tuneup) | Manual `/tuneup`: a swarm of read-only Haiku agents audits hardware, firmware, memory/crash logs, disk, software and services on Linux, macOS or Windows, plus model-specific research. Ranked report with safety tiers, then only the fixes you approve, each previewed and measured. |
 | [study-notes-builder](skills/study-notes-builder) | Builds one polished PDF of connected study notes from lecture PDFs/PPTs, notes, a syllabus or a topic list, with Typst. |
