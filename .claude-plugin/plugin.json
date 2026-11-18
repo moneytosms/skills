@@ -1,0 +1,18 @@
+{
+  "name": "moneytosms-skills",
+  "version": "1.0.0",
+  "author": {
+    "name": "moneytosms",
+    "url": "https://github.com/moneytosms"
+  },
+  "repository": "https://github.com/moneytosms/skills",
+  "license": "MIT",
+  "keywords": ["skills", "usage-limits", "delegation", "codex", "haiku", "productivity"],
+  "skills": [
+    "./skills/offload",
+    "./skills/recall",
+    "./skills/tuneup",
+    "./skills/project-showcase",
+    "./skills/study-notes-builder"
+  ]
+}
