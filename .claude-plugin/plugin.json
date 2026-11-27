@@ -12,6 +12,7 @@
     "./skills/offload",
     "./skills/recall",
     "./skills/tuneup",
+    "./skills/windows-cleanup",
     "./skills/project-showcase",
     "./skills/study-notes-builder"
   ]
