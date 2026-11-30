@@ -1,0 +1,62 @@
+---
+// One path, four layers. The base is always visible and dim. The lit copy (data-road) is
+// fully drawn without JS and is drawn in step with scroll by motion.ts.
+const D =
+  "M50 0 C100 30 100 70 50 100 C0 130 0 170 50 200 C100 230 100 270 50 300 C0 330 0 370 50 400 C100 430 100 470 50 500 C0 530 0 570 50 600 C100 630 100 670 50 700 C0 730 0 770 50 800 C100 830 100 870 50 900 C0 930 0 970 50 1000 C100 1030 100 1070 50 1100 C0 1130 0 1170 50 1200";
+---
+
+<div class="road" aria-hidden="true">
+  <svg viewBox="0 0 100 1200" preserveAspectRatio="none">
+    <defs>
+      <!-- Mask that reveals the lit brick joints as the road is drawn -->
+      <mask id="oz-road-travel" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="1240">
+        <path class="road-mask" d={D} pathLength="1" data-road />
+      </mask>
+    </defs>
+    <g class="road-base">
+      <path class="road-edge" d={D} />
+      <path class="road-road" d={D} />
+      <path class="road-joints" d={D} />
+    </g>
+    <path class="road-edge road-lit" d={D} pathLength="1" data-road />
+    <path class="road-road road-lit" d={D} pathLength="1" data-road />
+    <g mask="url(#oz-road-travel)">
+      <path class="road-joints road-lit" d={D} />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .road {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .road svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .road path {
+    fill: none;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .road-edge { stroke: var(--outline); stroke-width: 52px; }
+  .road-road { stroke: var(--road); stroke-width: 44px; }
+  .road-road.road-lit { stroke: var(--road-lit); }
+  .road-joints { stroke: var(--mortar); stroke-width: 44px; stroke-dasharray: 3 22; }
+  .road-mask { stroke: #fff; stroke-width: 44px; }
+  .road-base { opacity: 0.3; }
+
+  @media (max-width: 899px) {
+    .road { opacity: 0.5; }
+    .road-edge { stroke-width: 31px; }
+    .road-road, .road-joints, .road-mask { stroke-width: 26px; }
+  }
+</style>

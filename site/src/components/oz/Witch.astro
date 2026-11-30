@@ -1,0 +1,53 @@
+---
+---
+<svg class="mascot mascot--witch" viewBox="0 0 240 240" aria-hidden="true" focusable="false" stroke="#1b1530" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="120" cy="120" r="108" fill="#7cc8ff" fill-opacity=".35" />
+  <!-- puddle she melted into -->
+  <ellipse cx="120" cy="196" rx="76" ry="18" fill="#00b36b" />
+  <circle cx="96" cy="194" r="4" fill="#d6f7e7" stroke-width="2" />
+  <circle cx="150" cy="200" r="3" fill="#d6f7e7" stroke-width="2" />
+  <!-- melting green face -->
+  <path d="M80 110 C80 78 160 78 160 110 L160 134 C160 142 154 146 152 152 C150 160 152 170 150 176 C148 182 140 182 139 174 C138 166 138 158 134 156 C128 154 124 160 120 162 C114 164 108 158 106 156 C104 162 104 176 98 178 C92 180 90 170 90 162 C90 150 80 146 80 134 Z" fill="#00b36b" />
+  <!-- hat -->
+  <ellipse cx="120" cy="88" rx="60" ry="11" fill="#1b1530" />
+  <path d="M86 88 L100 40 Q120 28 140 40 L154 88 Z" fill="#1b1530" />
+  <rect x="98" y="72" width="44" height="10" rx="2" fill="#ff2e63" />
+  <rect x="114" y="70" width="12" height="14" rx="2" fill="#ffc928" />
+  <!-- angry eyes, crooked nose, scared mouth -->
+  <ellipse cx="104" cy="116" rx="6" ry="7" fill="#1b1530" />
+  <ellipse cx="136" cy="116" rx="6" ry="7" fill="#1b1530" />
+  <path d="M94 104 L114 110 M146 104 L126 110" fill="none" stroke-width="4.5" />
+  <path d="M118 120 Q128 128 120 136 Q116 138 116 134" fill="none" stroke-width="4" />
+  <ellipse cx="120" cy="150" rx="6" ry="7" fill="#1b1530" />
+  <!-- bloatware bucket tipping water out -->
+  <g transform="rotate(-32 196 128)">
+    <path d="M182 124 Q196 102 210 124" fill="none" stroke-width="4" />
+    <path d="M180 126 L214 126 L210 170 L184 170 Z" fill="#a9b6c8" />
+    <rect x="178" y="122" width="38" height="8" rx="3" fill="#a9b6c8" />
+    <path d="M182 144 H212" fill="none" stroke-width="3" />
+  </g>
+  <g class="drip">
+    <circle cx="172" cy="150" r="4.5" fill="#7cc8ff" />
+    <circle cx="168" cy="164" r="4" fill="#7cc8ff" />
+  </g>
+  <!-- tiny melting 4-square logo -->
+  <rect x="170" y="184" width="14" height="14" fill="#00b36b" stroke-width="3" />
+  <rect x="186" y="184" width="14" height="14" fill="#ffc928" stroke-width="3" />
+  <path d="M170 200 H184 V211 Q181 215 178 212 Q176 219 173 212 Q171 214 170 210 Z" fill="#ff2e63" stroke-width="3" />
+  <path d="M186 200 H200 V211 Q197 215 194 212 Q192 219 189 212 Q187 214 186 210 Z" fill="#7cc8ff" stroke-width="3" />
+</svg>
+
+<style>
+  .mascot { width: 100%; height: auto; display: block; overflow: visible; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .drip {
+      animation: witch-drip 1.8s ease-in infinite;
+    }
+    @keyframes witch-drip {
+      0% { opacity: 0; transform: translateY(-6px); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(14px); }
+    }
+  }
+</style>

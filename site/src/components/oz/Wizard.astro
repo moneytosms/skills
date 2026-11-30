@@ -1,0 +1,46 @@
+---
+---
+<svg class="mascot mascot--wizard" viewBox="0 0 240 240" aria-hidden="true" focusable="false" stroke="#1b1530" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="120" cy="120" r="108" fill="#00b36b" fill-opacity=".22" />
+  <!-- ruby curtain, pulled back at the left edge -->
+  <path d="M14 22 H70 Q64 74 76 124 Q88 176 70 228 H14 Z" fill="#ff2e63" />
+  <path d="M36 36 Q44 110 32 200 M54 30 Q60 100 52 190" fill="none" stroke-width="3" />
+  <rect x="40" y="104" width="30" height="10" rx="4" fill="#d99a00" />
+  <circle cx="40" cy="118" r="5" fill="#ffc928" />
+  <rect x="8" y="16" width="110" height="10" rx="5" fill="#d99a00" />
+  <!-- stars -->
+  <polygon points="176,16 178.35,22.76 185.51,22.91 179.8,27.24 181.88,34.09 176,30 170.12,34.09 172.2,27.24 166.49,22.91 173.65,22.76" fill="#ffc928" />
+  <polygon points="58,48 60.35,54.76 67.51,54.91 61.8,59.24 63.88,66.09 58,62 52.12,66.09 54.2,59.24 48.49,54.91 55.65,54.76" fill="#ffc928" />
+  <!-- floating shadow -->
+  <ellipse cx="140" cy="200" rx="48" ry="8" fill="#1b1530" fill-opacity=".18" />
+  <!-- floating giant head -->
+  <g class="bob">
+    <ellipse cx="80" cy="116" rx="9" ry="14" fill="#00b36b" />
+    <ellipse cx="200" cy="116" rx="9" ry="14" fill="#00b36b" />
+    <ellipse cx="140" cy="112" rx="62" ry="70" fill="#00b36b" />
+    <ellipse cx="112" cy="74" rx="22" ry="10" transform="rotate(-28 112 74)" fill="#d6f7e7" stroke="none" />
+    <circle cx="98" cy="96" r="3.5" fill="#d6f7e7" stroke="none" />
+    <path d="M112 90 Q124 80 134 90 M146 90 Q158 80 170 90" fill="none" stroke-width="4.5" />
+    <ellipse cx="124" cy="112" rx="9" ry="11" fill="#1b1530" />
+    <ellipse cx="160" cy="112" rx="9" ry="11" fill="#1b1530" />
+    <circle cx="127" cy="107" r="3" fill="#fff8ea" stroke="none" />
+    <circle cx="163" cy="107" r="3" fill="#fff8ea" stroke="none" />
+    <path d="M142 116 Q148 128 140 134" fill="none" stroke-width="4" />
+    <path d="M108 136 Q140 150 172 134 Q164 164 140 164 Q116 164 108 136 Z" fill="#1b1530" />
+    <path d="M116 139 Q140 150 165 137 L163 146 Q140 154 118 147 Z" fill="#fff8ea" stroke-width="2" />
+  </g>
+</svg>
+
+<style>
+  .mascot { width: 100%; height: auto; display: block; overflow: visible; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bob {
+      animation: wiz-bob 3s ease-in-out infinite;
+    }
+    @keyframes wiz-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+  }
+</style>

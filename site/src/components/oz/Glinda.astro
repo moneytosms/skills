@@ -1,0 +1,65 @@
+---
+---
+<svg class="mascot mascot--glinda" viewBox="0 0 240 240" aria-hidden="true" focusable="false" stroke="#1b1530" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="120" cy="120" r="108" fill="#ff2e63" fill-opacity=".18" />
+  <!-- translucent bubble -->
+  <circle cx="120" cy="118" r="86" fill="#ff2e63" fill-opacity=".22" />
+  <ellipse cx="66" cy="70" rx="9" ry="14" transform="rotate(-30 66 70)" fill="#fff8ea" stroke="none" />
+  <circle cx="86" cy="50" r="4" fill="#fff8ea" stroke="none" />
+  <!-- long hair -->
+  <ellipse cx="120" cy="108" rx="44" ry="46" fill="#ff7a1a" />
+  <ellipse cx="80" cy="148" rx="14" ry="30" fill="#ff7a1a" />
+  <ellipse cx="160" cy="148" rx="14" ry="30" fill="#ff7a1a" />
+  <!-- face -->
+  <circle cx="120" cy="112" r="34" fill="#fff1d0" />
+  <!-- crown -->
+  <path d="M94 80 L98 56 L108 70 L120 50 L132 70 L142 56 L146 80 Z" fill="#ffc928" />
+  <rect x="94" y="78" width="52" height="10" rx="2" fill="#ffc928" />
+  <circle cx="120" cy="72" r="3.5" fill="#ff2e63" />
+  <g class="blink">
+    <circle cx="106" cy="114" r="5" fill="#1b1530" />
+    <circle cx="134" cy="114" r="5" fill="#1b1530" />
+  </g>
+  <circle cx="107.5" cy="112" r="1.8" fill="#fff8ea" stroke="none" />
+  <circle cx="135.5" cy="112" r="1.8" fill="#fff8ea" stroke="none" />
+  <ellipse cx="96" cy="126" rx="6" ry="4" fill="#ff2e63" fill-opacity=".6" />
+  <ellipse cx="144" cy="126" rx="6" ry="4" fill="#ff2e63" fill-opacity=".6" />
+  <path d="M110 130 Q120 140 130 130" fill="none" stroke-width="3.5" />
+  <!-- star wand -->
+  <g class="wiggle">
+    <path d="M172 132 L204 84" fill="none" stroke-width="9" />
+    <path d="M172 132 L204 84" fill="none" stroke="#ffc928" stroke-width="4" />
+    <polygon points="208,62 210.35,68.76 217.51,68.91 211.8,73.24 213.88,80.09 208,76 202.12,80.09 204.2,73.24 198.49,68.91 205.65,68.76" fill="#ffc928" />
+    <circle cx="172" cy="132" r="8" fill="#fff1d0" />
+  </g>
+  <!-- little PDF book -->
+  <rect x="52" y="132" width="36" height="44" rx="4" fill="#00b36b" />
+  <path d="M60 142 H80 M60 150 H80" fill="none" stroke="#fff8ea" stroke-width="3" />
+  <text x="70" y="168" font-family="Lilita One, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#fff8ea" stroke="none">PDF</text>
+  <circle cx="92" cy="152" r="8" fill="#fff1d0" />
+</svg>
+
+<style>
+  .mascot { width: 100%; height: auto; display: block; overflow: visible; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: glinda-blink 4s infinite;
+    }
+    .wiggle {
+      transform-box: fill-box;
+      transform-origin: 0% 100%;
+      animation: glinda-wiggle 2.5s ease-in-out infinite;
+    }
+    @keyframes glinda-blink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+    @keyframes glinda-wiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+  }
+</style>

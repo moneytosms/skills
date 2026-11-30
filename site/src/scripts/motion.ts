@@ -87,3 +87,75 @@ export function initCounts(root: ParentNode = document) {
 }
 
 export { gsap, ScrollTrigger };
+
+/* ---------- Oz: the motion contract from DESIGN-BRIEF.md ---------- */
+
+export function initOz(root: ParentNode = document) {
+  if (reducedMotion()) return;
+
+  // Reveal: starts from the variant's offset, eases to rest, plays once.
+  const variants: Record<string, gsap.TweenVars> = {
+    up: { y: 40 },
+    pop: { scale: 0.6, rotation: -8, ease: "back.out(1.7)" },
+    left: { x: -60 },
+    right: { x: 60 },
+    tilt: { rotation: 6 },
+  };
+  root.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+    const variant = variants[el.dataset.reveal ?? ""];
+    if (!variant) return;
+    gsap.from(el, {
+      opacity: 0,
+      duration: 0.9,
+      ease: "power3.out",
+      ...variant,
+      scrollTrigger: { trigger: el, start: "top 85%", once: true },
+    });
+  });
+
+  root.querySelectorAll<HTMLElement>("[data-stagger]").forEach((group) => {
+    gsap.from(group.children, {
+      opacity: 0,
+      y: 24,
+      duration: 0.7,
+      ease: "power3.out",
+      stagger: Number(group.dataset.stagger) || 0.08,
+      scrollTrigger: { trigger: group, start: "top 85%", once: true },
+    });
+  });
+
+  // Parallax: drifts across the viewport, scrubbed to scroll.
+  root.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
+    const speed = Number(el.dataset.parallax) || 0.2;
+    gsap.fromTo(
+      el,
+      { yPercent: -speed * 50 },
+      {
+        yPercent: speed * 50,
+        ease: "none",
+        scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
+      },
+    );
+  });
+
+  // Road: pathLength="1" lets dash 1 with offset 1 -> 0 draw the path. Lit copy is full without JS.
+  root.querySelectorAll<SVGPathElement>("[data-road]").forEach((el) => {
+    gsap.fromTo(
+      el,
+      { strokeDasharray: "1 1", strokeDashoffset: 1 },
+      {
+        strokeDashoffset: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el.closest(".journey") ?? el,
+          start: "top 60%",
+          end: "bottom 60%",
+          scrub: true,
+        },
+      },
+    );
+  });
+
+  // Web fonts shift layout; recompute trigger positions once they land.
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+}

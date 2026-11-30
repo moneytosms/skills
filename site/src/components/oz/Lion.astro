@@ -1,0 +1,71 @@
+---
+---
+<svg class="mascot mascot--lion" viewBox="0 0 240 240" aria-hidden="true" focusable="false" stroke="#1b1530" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="120" cy="120" r="108" fill="#ff7a1a" fill-opacity=".25" />
+  <!-- legs and feet -->
+  <rect x="94" y="200" width="16" height="26" rx="7" fill="#ffc928" />
+  <rect x="130" y="200" width="16" height="26" rx="7" fill="#ffc928" />
+  <ellipse cx="102" cy="228" rx="12" ry="6" fill="#ffc928" />
+  <ellipse cx="138" cy="228" rx="12" ry="6" fill="#ffc928" />
+  <!-- body -->
+  <rect x="84" y="168" width="72" height="48" rx="20" fill="#ffc928" />
+  <circle cx="84" cy="190" r="10" fill="#ffc928" />
+  <!-- magnifying glass in the right paw -->
+  <g class="wiggle">
+    <rect x="200" y="176" width="34" height="10" rx="5" fill="#d99a00" transform="rotate(45 200 181)" />
+    <circle cx="190" cy="170" r="16" fill="#d4efff" />
+    <circle cx="200" cy="190" r="9" fill="#ffc928" />
+  </g>
+  <!-- bow tie -->
+  <polygon points="106,170 120,178 106,186" fill="#ff2e63" />
+  <polygon points="134,170 120,178 134,186" fill="#ff2e63" />
+  <!-- big orange mane -->
+  <circle cx="120" cy="118" r="62" fill="#ff7a1a" />
+  <circle cx="180" cy="118" r="20" fill="#ff7a1a" />
+  <circle cx="162" cy="160" r="20" fill="#ff7a1a" />
+  <circle cx="120" cy="178" r="20" fill="#ff7a1a" />
+  <circle cx="78" cy="160" r="20" fill="#ff7a1a" />
+  <circle cx="60" cy="118" r="20" fill="#ff7a1a" />
+  <circle cx="78" cy="76" r="20" fill="#ff7a1a" />
+  <circle cx="120" cy="58" r="20" fill="#ff7a1a" />
+  <circle cx="162" cy="76" r="20" fill="#ff7a1a" />
+  <circle cx="84" cy="80" r="11" fill="#ffc928" />
+  <circle cx="156" cy="80" r="11" fill="#ffc928" />
+  <!-- face -->
+  <circle cx="120" cy="122" r="46" fill="#ffc928" />
+  <ellipse cx="120" cy="142" rx="22" ry="16" fill="#fff1d0" />
+  <ellipse cx="120" cy="132" rx="8" ry="6" fill="#1b1530" />
+  <path d="M106 152 Q113 148 120 152 Q127 156 134 152" fill="none" stroke-width="4" />
+  <circle cx="104" cy="114" r="6" fill="#1b1530" />
+  <circle cx="136" cy="114" r="6" fill="#1b1530" />
+  <circle cx="106" cy="112" r="2" fill="#fff8ea" stroke="none" />
+  <circle cx="138" cy="112" r="2" fill="#fff8ea" stroke="none" />
+  <path d="M90 100 L110 94" fill="none" stroke-width="4.5" />
+  <path d="M150 100 L130 94" fill="none" stroke-width="4.5" />
+  <!-- nervous sweat drop -->
+  <path class="drip" d="M186 90 Q178 102 180 108 Q184 114 190 108 Q194 102 186 90 Z" fill="#7cc8ff" />
+</svg>
+
+<style>
+  .mascot { width: 100%; height: auto; display: block; overflow: visible; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wiggle {
+      transform-box: fill-box;
+      transform-origin: 0% 100%;
+      animation: lion-wiggle 2.5s ease-in-out infinite;
+    }
+    .drip {
+      animation: lion-drip 1.8s ease-in infinite;
+    }
+    @keyframes lion-wiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    @keyframes lion-drip {
+      0% { opacity: 0; transform: translateY(-6px); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(12px); }
+    }
+  }
+</style>

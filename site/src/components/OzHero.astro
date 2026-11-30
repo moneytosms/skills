@@ -1,0 +1,375 @@
+---
+interface Props {
+  guideHref: string;
+  repoUrl: string;
+  skills: { id: string; who: string; accent: string }[];
+}
+
+const { guideHref, repoUrl, skills } = Astro.props;
+
+const TILT = [-3, 2, -1.5, 2.5, -2, 1.5];
+const LIGHT = ["road", "tin", "poppy"];
+const chipBg = (a: string) => (LIGHT.includes(a) ? a : a === "ruby" ? "ruby-bg" : "emerald-bg");
+
+const clouds = [
+  { top: "6%", left: "-4%", w: 170, par: "0.3", drift: "7s" },
+  { top: "20%", left: "80%", w: 120, par: "0.15", drift: "9s" },
+  { top: "46%", left: "84%", w: 96, par: "0.25", drift: "8s" },
+  { top: "62%", left: "4%", w: 110, par: "0.45", drift: "11s" },
+];
+
+const bands = [
+  { r: 290, c: "ruby" },
+  { r: 264, c: "poppy" },
+  { r: 238, c: "road" },
+  { r: 212, c: "emerald" },
+  { r: 186, c: "sky" },
+];
+
+const funnel = [
+  { cy: 236, rx: 20, ry: 7 },
+  { cy: 212, rx: 30, ry: 9 },
+  { cy: 184, rx: 40, ry: 10 },
+  { cy: 154, rx: 48, ry: 11 },
+  { cy: 124, rx: 54, ry: 11 },
+  { cy: 96, rx: 60, ry: 11 },
+  { cy: 70, rx: 66, ry: 11 },
+  { cy: 42, rx: 58, ry: 10 },
+];
+---
+
+<header class="hero" id="top">
+  <div class="scene" aria-hidden="true">
+    <svg class="arc" viewBox="0 0 600 320">
+      {bands.map((b, i) => (
+        <path
+          class={`b-${b.c}`}
+          pathLength="1"
+          style={`--i:${i}`}
+          d={`M${300 - b.r} 310 A${b.r} ${b.r} 0 0 1 ${300 + b.r} 310`}
+        />
+      ))}
+    </svg>
+    {clouds.map((c) => (
+      <div
+        class="cloud"
+        data-parallax={c.par}
+        style={`top:${c.top};left:${c.left};width:${c.w}px;--d:${c.drift}`}
+      >
+        <div class="cloud__drift">
+          <svg viewBox="0 0 160 96">
+            <g class="cloud__ink">
+              <circle cx="50" cy="58" r="34" />
+              <circle cx="92" cy="44" r="42" />
+              <circle cx="128" cy="60" r="30" />
+              <rect x="16" y="56" width="146" height="38" rx="19" />
+            </g>
+            <g class="cloud__fill">
+              <circle cx="50" cy="58" r="30" />
+              <circle cx="92" cy="44" r="38" />
+              <circle cx="128" cy="60" r="26" />
+              <rect x="20" y="60" width="138" height="30" rx="15" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <nav class="top" aria-label="Primary">
+    <a class="logo" href="#top"><span class="logo__slash">/</span>skills</a>
+    <div class="top__right">
+      <div class="top__links">
+        <a href={guideHref}>Guide</a>
+        <a href={repoUrl}>GitHub</a>
+      </div>
+      <a class="btn" href="#install">Install</a>
+    </div>
+  </nav>
+
+  <div class="copy">
+    <p class="kicker">a grab bag of Claude Code skills</p>
+    <h1>Somewhere over the <span class="hl">token limit</span>.</h1>
+    <p class="lede">
+      Six small, manual skills that stretch your usage, fix repeat mistakes, and make your repos look good.
+      You type the slash command; nothing runs on its own. Follow the yellow brick road.
+    </p>
+    <div class="ctas">
+      <a class="btn" href="#offload">Follow the road ↓</a>
+      <a class="btn btn--emerald" href="#install">Install</a>
+    </div>
+
+    <div class="meter-wrap">
+      <div class="meter sticker">
+        <h2 class="meter__title">Your weekly limit</h2>
+        <div class="scale"><span>Monday</span><span>Sunday</span></div>
+        <div class="row">
+          <span class="row__lbl">without</span>
+          <div class="track"><div class="fill fill--ruby fill--a" style="width: 40%"></div></div>
+        </div>
+        <p class="cap">gone by Wednesday</p>
+        <div class="row">
+          <span class="row__lbl">with these</span>
+          <div class="track"><div class="fill fill--emerald fill--b" style="width: 92%"></div></div>
+        </div>
+        <p class="cap">lasts till Sunday</p>
+        <p class="note">An illustration, not a measurement.</p>
+      </div>
+
+      <div class="twister" aria-hidden="true">
+        <svg viewBox="0 0 160 260">
+          {funnel.map((f, i) => (
+            <ellipse class="band" style={`--i:${i}`} cx="80" cy={f.cy} rx={f.rx} ry={f.ry} />
+          ))}
+          {funnel.slice(2, 5).map((f) => (
+            <ellipse class="streak" cx="80" cy={f.cy} rx={f.rx} ry={f.ry} />
+          ))}
+          <ellipse class="dust" cx="80" cy="248" rx="34" ry="6" />
+        </svg>
+      </div>
+      <div class="farm" aria-hidden="true">
+        <svg viewBox="0 0 64 56">
+          <rect class="chimney" x="44" y="8" width="6" height="10" />
+          <path class="roof" d="M4 28 L32 4 L60 28 Z" />
+          <rect class="wall" x="10" y="26" width="44" height="26" />
+          <rect class="window" x="14" y="31" width="8" height="8" />
+          <rect class="door" x="27" y="36" width="10" height="16" />
+        </svg>
+      </div>
+    </div>
+
+    <ul class="cast" data-stagger="0.06">
+      {skills.map((s, i) => {
+        const dark = LIGHT.includes(s.accent);
+        return (
+          <li>
+            <a
+              class="chip"
+              href={`#${s.id}`}
+              style={`--r:${TILT[i % TILT.length]}deg;background:var(--${chipBg(s.accent)});color:${dark ? "var(--outline)" : "#fff"}`}
+            >
+              <span class="chip__name">/{s.id}</span>
+              <span class="chip__who">{s.who}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <div class="start brick" aria-hidden="true"></div>
+</header>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+    background: linear-gradient(var(--sky), var(--sky-2));
+    color: var(--ink);
+  }
+
+  /* Decorative scene: sits under the copy, clipped by the hero. */
+  .scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
+  .arc {
+    position: absolute;
+    left: 50%;
+    top: 5rem;
+    width: min(118vw, 900px);
+    transform: translateX(-50%);
+    overflow: visible;
+  }
+  .arc path { fill: none; stroke-width: 26; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  .b-ruby { stroke: var(--ruby-bg); }
+  .b-poppy { stroke: var(--poppy); }
+  .b-road { stroke: var(--road); }
+  .b-emerald { stroke: var(--emerald-bg); }
+  .b-sky { stroke: var(--sky); }
+
+  .cloud { position: absolute; }
+  .cloud svg { display: block; width: 100%; height: auto; }
+  .cloud__ink { fill: var(--outline); }
+  .cloud__fill { fill: var(--paper); }
+
+  /* Top bar */
+  .top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem 1rem;
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 1.1rem var(--gutter);
+  }
+  .logo {
+    font-family: var(--display);
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo__slash { color: var(--ruby); }
+  .top__right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; }
+  .top__links { display: flex; gap: 1.1rem; font-family: var(--display); font-size: 1.05rem; }
+  .top__links a { text-decoration: none; }
+  .top .btn { font-size: 1rem; padding: 0.4em 1em; }
+
+  /* Copy */
+  .copy {
+    position: relative;
+    z-index: 1;
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 1.2rem var(--gutter) 0;
+    text-align: center;
+  }
+  .kicker {
+    display: inline-block;
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    line-height: 1.2;
+    color: var(--outline);
+    background: var(--road);
+    border: 3px solid var(--outline);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    padding: 0.35em 1.1em;
+    transform: rotate(-2deg);
+  }
+  h1 {
+    margin: 0.7rem 0 0;
+    font-size: clamp(2.8rem, 1.5rem + 6vw, 6.5rem);
+    line-height: 0.98;
+    color: var(--ink);
+  }
+  .hl {
+    color: var(--ruby);
+    background: var(--well);
+    border-radius: 0.14em;
+    padding: 0 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    text-decoration: underline wavy var(--ruby);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.14em;
+  }
+  .lede {
+    max-width: var(--text);
+    margin: 1.2rem auto 1.7rem;
+    font-size: 1.15rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 3px solid var(--outline);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+    padding: 0.8rem 1.2rem;
+    position: relative;
+  }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+
+  /* Usage meter sticker */
+  .meter-wrap { position: relative; max-width: 34rem; margin: 2.6rem auto 0; }
+  .meter {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 1.1rem 1.3rem 1rem;
+    background: var(--paper);
+    color: var(--ink);
+    text-align: left;
+    transform: rotate(1deg);
+  }
+  .meter__title { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1.1; margin: 0 0 0.6rem; }
+  .scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.8rem; color: var(--ink-2); }
+  .row { display: grid; grid-template-columns: 6.6rem 1fr; align-items: center; gap: 0.6rem; margin-top: 0.7rem; }
+  .row__lbl { font-family: var(--display); font-size: 1.05rem; }
+  .track {
+    height: 2.3rem;
+    background: var(--well);
+    border: 3px solid var(--outline);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .fill { height: 100%; border-radius: 999px; transform-origin: left center; }
+  .fill--ruby { background: var(--ruby-bg); }
+  .fill--emerald { background: var(--emerald-bg); }
+  .cap { margin: 0.35rem 0 0 7.2rem; font-family: var(--display); font-size: 1rem; }
+  .note { margin: 0.8rem 0 0; font-size: 0.78rem; font-style: italic; color: var(--ink-2); }
+
+  /* Tornado and farmhouse: only on wide screens, beside the meter card. */
+  .twister, .farm { position: absolute; display: none; }
+  .twister { left: calc(100% + 1.2rem); top: -1.5rem; width: 130px; }
+  .twister svg, .farm svg { display: block; width: 100%; height: auto; }
+  .farm { left: calc(100% + 7.5rem); top: -3.5rem; width: 58px; }
+  .band { fill: var(--tin); stroke: var(--outline); stroke-width: 3; }
+  .dust { fill: var(--mortar); }
+  .streak { fill: none; stroke: var(--paper); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 8 12; opacity: 0.7; }
+  .chimney, .wall, .roof, .window, .door { stroke: var(--outline); stroke-width: 3; stroke-linejoin: round; }
+  .chimney { fill: var(--mortar); }
+  .roof { fill: var(--ruby-bg); }
+  .wall { fill: var(--paper); }
+  .window { fill: var(--sky); }
+  .door { fill: var(--road); }
+  @media (min-width: 1000px) {
+    .twister, .farm { display: block; }
+  }
+
+  /* Chips */
+  .cast {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem 1rem;
+    max-width: 60rem;
+    margin: 2.4rem auto 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chip {
+    display: block;
+    padding: 0.5rem 0.95rem 0.55rem;
+    text-align: left;
+    text-decoration: none;
+    border: 3px solid var(--outline);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(var(--r));
+    transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s;
+  }
+  .chip:hover { transform: translate(-2px, -4px) rotate(0deg); box-shadow: 6px 6px 0 var(--outline); }
+  .chip__name { display: block; font-family: var(--mono); font-weight: 700; font-size: 0.98rem; line-height: 1.2; }
+  .chip__who { display: block; font-size: 0.8rem; line-height: 1.3; }
+
+  /* Start of the road */
+  .start {
+    position: relative;
+    z-index: 1;
+    height: 40px;
+    margin-top: 3rem;
+    border-top: 3px solid var(--outline);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arc path { animation: draw 1.6s var(--ease-out) both; animation-delay: calc(var(--i) * 0.12s); }
+    .cloud__drift { animation: drift var(--d) ease-in-out infinite alternate; }
+    .fill { animation: grow 1.4s var(--ease-out) both; }
+    .fill--b { animation-delay: 0.5s; }
+    .twister { animation: sway 4s ease-in-out infinite alternate; }
+    .band { transform-box: fill-box; transform-origin: center; animation: wobble 1.8s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.2s); }
+    .streak { animation: streak 0.9s linear infinite; }
+    .farm svg { animation: bob 3s ease-in-out infinite alternate; }
+  }
+
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes sway { from { transform: translateX(-6px) rotate(-1.5deg); } to { transform: translateX(6px) rotate(1.5deg); } }
+  @keyframes wobble { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+  @keyframes streak { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -40; } }
+  @keyframes bob { from { transform: translateY(-5px) rotate(-3deg); } to { transform: translateY(5px) rotate(3deg); } }
+</style>

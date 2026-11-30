@@ -1,57 +1,98 @@
 ---
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
-import "@fontsource/newsreader/500.css";
-import "@fontsource/newsreader/400-italic.css";
+import "@fontsource/lilita-one";
 import "../styles/yellow-road.css";
 import Landing from "../layouts/Landing.astro";
-import RoadBackdrop from "../components/RoadBackdrop.astro";
-import UsageMeter from "../components/UsageMeter.astro";
-import Stop from "../components/Stop.astro";
-import RestOfBag from "../components/RestOfBag.astro";
+import OzHero from "../components/OzHero.astro";
+import WindingRoad from "../components/WindingRoad.astro";
+import SkillStop from "../components/SkillStop.astro";
 import InstallPanel from "../components/InstallPanel.astro";
 import Changelog from "../components/Changelog.astro";
+import Scarecrow from "../components/oz/Scarecrow.astro";
+import TinMan from "../components/oz/TinMan.astro";
+import Lion from "../components/oz/Lion.astro";
+import Wizard from "../components/oz/Wizard.astro";
+import Glinda from "../components/oz/Glinda.astro";
+import Witch from "../components/oz/Witch.astro";
 import { cfg, withBase } from "../lib/source";
 
 const skill = (s: string) => withBase(`guide/skills/${s}/skill/`);
 
-const fixes = [
+// One stop per skill. Every skill gets the same billing.
+const skills = [
   {
-    n: 1,
     id: "offload",
-    title: "Grep and file reading are eating my limit",
+    mascot: Scarecrow,
+    who: "The Scarecrow",
+    accent: "road",
+    quip: "If I only had a brain. So I borrowed one.",
     problem:
-      "Half of a coding session is legwork: summarize this file, find every use of that function, explain this log. My best model does it at full price, and on a Pro plan the week's limit is gone by Wednesday.",
-    fix: "It hands one low-judgment task to a model that isn't Claude: Codex on gpt-6-luna, Antigravity on Gemini Flash, or a free opencode model for public repos. Claude writes the prompt, reads a short answer back, and spot-checks the file:line refs.",
+      "Half a session is legwork: summarize this file, find every caller, explain this log. Your best model does it at full price and the week's limit is gone by Wednesday.",
+    fix: "Hands one low-judgment chore to a model that isn't Claude (Codex on gpt-6-luna, Antigravity on Gemini Flash, or a free opencode model). Claude writes the prompt, reads a short answer, spot-checks the file:line refs.",
     route: ["codex", "agy", "free model"],
-    proof: "Summarizing a Hyprland config took 50s on gpt-6-luna. Claude read a 10-line answer, not the files.",
+    proof: "Summarized a Hyprland config in 50s. Claude read 10 lines, not the files.",
   },
   {
-    n: 2,
     id: "recall",
-    title: "My agent keeps making the same mistakes",
+    mascot: TinMan,
+    who: "The Tin Man",
+    accent: "tin",
+    quip: "Rusted in the same spot. Again.",
     problem:
-      "The same failed command, the same retry loop, the same correction I typed last week. Every repeat costs tokens, and memory files grow until nobody reads them.",
-    fix: "It mines past sessions for failed and blocked tool calls, retry loops, heavy sessions and your corrections. Scripts count, Haiku reads, Claude judges. You get a ranked, evidence-backed report, and it writes only the fixes you approve, within line budgets.",
+      "The same failed command, the same retry loop, the same correction you typed last week. Every repeat costs tokens, and memory files bloat until nobody reads them.",
+    fix: "Mines past sessions for failed calls, retry loops, heavy sessions and your corrections. Scripts count, Haiku reads, Claude judges. You get a ranked report with evidence, and it writes only the fixes you approve.",
     route: ["scripts count", "haiku reads", "you approve"],
-    proof: "Every proposal cites a count and the sessions it came from. No evidence, no proposal.",
+    proof: "Every proposal cites a count and the sessions it came from. No evidence, no oil can.",
   },
   {
-    n: 3,
     id: "tuneup",
-    title: "My machine is slow and I don't know why",
+    mascot: Lion,
+    who: "The Cowardly Lion",
+    accent: "poppy",
+    quip: "Too scared to delete anything? Good. Audit first.",
     problem:
-      "Crashes, a full disk, slow boot. Guessing at fixes wastes a session, and a wrong deletion costs far more than a slow audit.",
-    fix: "It sends a swarm of read-only Haiku agents over hardware, firmware, crash logs, disk, software and services on Linux, macOS or Windows. You get a ranked report with safety tiers, then only the fixes you approve, each previewed and measured.",
+      "Crashes, a full disk, a slow boot. Guessing wastes a session, and one wrong deletion costs far more than a slow audit.",
+    fix: "A swarm of read-only Haiku agents sniffs hardware, firmware, crash logs, disk, software and services on Linux, macOS or Windows. Ranked report with safety tiers, then only the fixes you approve, each previewed and measured.",
     route: ["read-only haiku", "ranked report", "approved fixes"],
-    proof: "Audit first, change nothing until you say which items.",
+    proof: "Changes nothing until you name the items. Courage, but measured.",
   },
-];
-
-const others = [
-  { id: "project-showcase", what: "Turns a repo into a landing page, a searchable guide, a redesigned README and repo metadata. This site is its output." },
-  { id: "study-notes-builder", what: "Builds one polished PDF of study notes from lecture slides, notes or a topic list, with Typst." },
-  { id: "windows-cleanup", what: "Debloats Windows in place and keeps your games, saves and configs. Read-only scans, a short interview, then a PowerShell plan you run yourself." },
+  {
+    id: "project-showcase",
+    mascot: Wizard,
+    who: "The Wizard",
+    accent: "emerald",
+    quip: "Pay no attention to the repo behind the curtain.",
+    problem:
+      "Great project, sad README, no landing page. Nobody installs what they can't understand in ten seconds.",
+    fix: "Turns a repo into a bespoke landing page, a searchable guide, a redesigned README, real screenshots and GitHub metadata, published to Pages. Brainstorms the concept with you first, so it isn't a template.",
+    route: ["brainstorm", "build site", "publish pages"],
+    proof: "You're looking at its output right now. Hi.",
+  },
+  {
+    id: "study-notes-builder",
+    mascot: Glinda,
+    who: "Glinda",
+    accent: "ruby",
+    quip: "Are you a good note or a bad note?",
+    problem:
+      "Eighty lecture slides, an exam on Friday, and notes that are just the slides again but worse.",
+    fix: "Builds one polished PDF from slides, notes or a topic list: intuition, formulae, worked examples, diagrams and pitfalls, typeset in Typst. Digest, grill, verify the numbers, build, review.",
+    route: ["digest slides", "verify numerics", "typst pdf"],
+    proof: "Numbers in worked examples get recomputed before they hit the page.",
+  },
+  {
+    id: "windows-cleanup",
+    mascot: Witch,
+    who: "The Wicked Witch",
+    accent: "emerald",
+    quip: "Bloatware, meet bucket of water.",
+    problem:
+      "Windows ships with a pile of junk, and most debloat scripts nuke your games, saves and configs along with it.",
+    fix: "Read-only drive scans, a short interview about what you actually use, then a PowerShell plan you run yourself. Keeps your games, saves and configs.",
+    route: ["read-only scan", "interview", "your plan"],
+    proof: "It never runs the cleanup. You do, line by line.",
+  },
 ];
 
 const changelog = [
@@ -63,115 +104,59 @@ const changelog = [
 ---
 
 <Landing title={`${cfg.name}: ${cfg.tagline}`} description={cfg.description}>
-  <header class="top">
-    <a class="mark" href={withBase("")} aria-label="skills home"><span aria-hidden="true">/</span>skills</a>
-    <nav aria-label="Site">
-      <a href={withBase("guide/")}>Guide</a>
-      <a href={cfg.repoUrl}>GitHub</a>
-    </nav>
-  </header>
-
-  <UsageMeter />
+  <OzHero
+    guideHref={withBase("guide/")}
+    repoUrl={cfg.repoUrl}
+    skills={skills.map((s) => ({ id: s.id, who: s.who, accent: s.accent }))}
+  />
 
   <div class="journey">
-    <RoadBackdrop />
-
-    <article class="page">
-      <section class="intro">
-        <p class="kicker">a grab bag, from here and there</p>
-        <h1>General skills, odd bits and bobs.</h1>
-        <p class="lede">
-          A pile of small Claude Code skills I've collected or built, some of them weird. Each one started as "I keep
-          doing this by hand." Pick what you like, leave the rest, or fork the lot and make them your own.
-        </p>
-        <p class="lede">
-          Everything is manual. You type the slash command, nothing fires on its own, and every file is short enough to
-          read in one sitting. Follow the yellow brick road to the install gate at the end.
-        </p>
-        <p class="links"><a href={withBase("guide/")}>Read the guide</a> · <a href="#install">All install options</a></p>
-      </section>
-
-      <section class="bag" aria-labelledby="bag">
-        <h2 id="bag">What's in the bag</h2>
-        <p>Three stops that each fixed a way I was wasting usage. Problem first, then the fix.</p>
-      </section>
-
-      {fixes.map((f) => (
-        <Stop
-          n={f.n}
-          id={f.id}
-          title={f.title}
-          problem={f.problem}
-          fix={f.fix}
-          skill={f.id}
-          skillHref={skill(f.id)}
-          route={f.route}
-          proof={f.proof}
-        />
-      ))}
-
-      <RestOfBag items={others.map((o) => ({ id: o.id, what: o.what, href: skill(o.id) }))} />
-
-      <InstallPanel npx="npx skills add moneytosms/skills" />
-
-      <Changelog entries={changelog} />
-    </article>
+    <WindingRoad />
+    {skills.map((s, i) => (
+      <SkillStop
+        n={i + 1}
+        id={s.id}
+        who={s.who}
+        accent={s.accent}
+        side={i % 2 ? "right" : "left"}
+        quip={s.quip}
+        problem={s.problem}
+        fix={s.fix}
+        route={s.route}
+        proof={s.proof}
+        skillHref={skill(s.id)}
+      >
+        <s.mascot slot="art" />
+      </SkillStop>
+    ))}
   </div>
 
+  <InstallPanel npx="npx skills add moneytosms/skills" />
+
+  <Changelog entries={changelog} />
+
   <footer class="foot">
+    <p class="foot__home">There's no place like <code>~/</code></p>
     <p>{cfg.footnote}</p>
     <p><a href={withBase("guide/")}>Guide</a> · <a href={cfg.repoUrl}>Source</a> · <a href={`${cfg.repoUrl}/blob/main/LICENSE`}>License</a></p>
   </footer>
 </Landing>
 
+<script>
+  import { initOz } from "../scripts/motion";
+  initOz();
+</script>
+
 <style>
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    max-width: var(--measure);
-    margin: 0 auto;
-    padding: 1.25rem var(--gutter) 0.5rem;
-  }
-  .mark { font-family: var(--mono); font-weight: 600; text-decoration: none; letter-spacing: -0.02em; }
-  .mark span { color: var(--ruby); }
-  .top nav { display: flex; gap: 1.25rem; font-size: 0.92rem; }
-
   .journey { position: relative; }
-  .page {
-    position: relative;
-    max-width: var(--measure);
-    margin: 0 auto;
-    padding: 2.5rem var(--gutter) 2rem;
-  }
-  @media (min-width: 900px) {
-    .page { padding-left: 0; padding-right: 0; }
-  }
-
-  .kicker {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--emerald);
-    text-transform: lowercase;
-    margin-bottom: 0.6rem;
-  }
-  h1 {
-    font-size: clamp(2.3rem, 1.6rem + 3.4vw, 3.6rem);
-    margin-bottom: 1.4rem;
-  }
-  .lede { font-size: 1.08rem; }
-  .links { font-size: 0.92rem; color: var(--ink-2); margin-top: 1.5rem; }
-
-  .bag { margin-top: 3.4rem; }
-  .bag h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); margin-bottom: 0.9rem; }
-
   .foot {
     max-width: var(--measure);
     margin: 0 auto;
-    padding: 2rem var(--gutter) 3rem;
+    padding: 3rem var(--gutter) 4rem;
+    text-align: center;
     font-size: 0.85rem;
     color: var(--ink-2);
   }
+  .foot__home { font-family: var(--display); font-size: 2rem; color: var(--ink); margin-bottom: 1rem; }
   .foot p { margin: 0 0 0.4rem; }
 </style>

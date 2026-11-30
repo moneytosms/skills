@@ -1,0 +1,68 @@
+---
+---
+<svg class="mascot mascot--tinman" viewBox="0 0 240 240" aria-hidden="true" focusable="false" stroke="#1b1530" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="120" cy="120" r="108" fill="#7cc8ff" fill-opacity=".35" />
+  <!-- legs and feet -->
+  <rect x="104" y="210" width="12" height="18" rx="3" fill="#a9b6c8" />
+  <rect x="124" y="210" width="12" height="18" rx="3" fill="#a9b6c8" />
+  <ellipse cx="110" cy="230" rx="12" ry="6" fill="#a9b6c8" />
+  <ellipse cx="130" cy="230" rx="12" ry="6" fill="#a9b6c8" />
+  <!-- neck and torso -->
+  <rect x="108" y="150" width="24" height="16" fill="#a9b6c8" />
+  <rect x="82" y="162" width="76" height="56" rx="14" fill="#a9b6c8" />
+  <path d="M120 198 L108 186 Q103 180 109 175 Q115 171 120 178 Q125 171 131 175 Q137 180 132 186 Z" fill="#ff2e63" />
+  <!-- arms: left hangs, right holds the oil can -->
+  <path d="M84 176 L58 196 L66 206 L90 188 Z" fill="#a9b6c8" />
+  <circle cx="62" cy="200" r="9" fill="#a9b6c8" />
+  <path d="M156 176 L178 168 L186 180 L162 190 Z" fill="#a9b6c8" />
+  <circle cx="182" cy="174" r="9" fill="#a9b6c8" />
+  <!-- oil can with drip -->
+  <path d="M186 152 Q190 138 198 152" fill="none" stroke-width="4" />
+  <path d="M200 158 L216 144 L221 150 L205 166 Z" fill="#ffc928" />
+  <rect x="178" y="146" width="22" height="28" rx="5" fill="#ffc928" />
+  <path class="drip" d="M218 166 Q213 174 218 178 Q223 174 218 166 Z" fill="#7cc8ff" />
+  <!-- funnel hat -->
+  <path d="M82 72 L104 20 Q120 14 136 20 L158 72 Z" fill="#a9b6c8" />
+  <ellipse cx="120" cy="72" rx="40" ry="8" fill="#a9b6c8" />
+  <path d="M96 46 L112 42" fill="none" stroke-width="3" />
+  <!-- round tin head -->
+  <circle cx="120" cy="112" r="44" fill="#a9b6c8" />
+  <path d="M92 94 L100 90" fill="none" stroke-width="3" />
+  <circle cx="80" cy="112" r="3.5" fill="#fff8ea" />
+  <circle cx="160" cy="112" r="3.5" fill="#fff8ea" />
+  <circle cx="92" cy="94" r="3.5" fill="#fff8ea" />
+  <circle cx="148" cy="94" r="3.5" fill="#fff8ea" />
+  <g class="blink">
+    <circle cx="104" cy="108" r="7" fill="#1b1530" />
+    <circle cx="136" cy="108" r="7" fill="#1b1530" />
+  </g>
+  <circle cx="106" cy="106" r="2.5" fill="#fff8ea" stroke="none" />
+  <circle cx="138" cy="106" r="2.5" fill="#fff8ea" stroke="none" />
+  <path d="M94 94 Q104 90 114 96" fill="none" stroke-width="3.5" />
+  <path d="M126 96 Q136 90 146 94" fill="none" stroke-width="3.5" />
+  <path d="M104 134 Q112 128 120 134 Q128 140 136 132" fill="none" stroke-width="4" />
+</svg>
+
+<style>
+  .mascot { width: 100%; height: auto; display: block; overflow: visible; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tin-blink 4s infinite;
+    }
+    .drip {
+      animation: tin-drip 1.8s ease-in infinite;
+    }
+    @keyframes tin-blink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+    @keyframes tin-drip {
+      0% { opacity: 0; transform: translateY(-6px); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(14px); }
+    }
+  }
+</style>

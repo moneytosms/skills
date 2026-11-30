@@ -1,0 +1,70 @@
+---
+---
+<svg class="mascot mascot--scarecrow" viewBox="0 0 240 240" aria-hidden="true" focusable="false" stroke="#1b1530" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="120" cy="120" r="108" fill="#ffc928" fill-opacity=".3" />
+  <!-- legs and feet -->
+  <rect x="102" y="202" width="14" height="22" rx="4" fill="#d99a00" />
+  <rect x="124" y="202" width="14" height="22" rx="4" fill="#d99a00" />
+  <ellipse cx="109" cy="226" rx="12" ry="6" fill="#1b1530" />
+  <ellipse cx="131" cy="226" rx="12" ry="6" fill="#1b1530" />
+  <!-- arms and straw hands -->
+  <path d="M90 150 L50 138 L46 152 L88 168 Z" fill="#d99a00" />
+  <path d="M150 150 L190 138 L194 152 L152 168 Z" fill="#d99a00" />
+  <!-- burlap shirt -->
+  <rect x="88" y="146" width="64" height="62" rx="12" fill="#d99a00" />
+  <path d="M120 152 V204" fill="none" stroke-width="3" />
+  <circle cx="46" cy="146" r="10" fill="#ffc928" />
+  <circle cx="194" cy="146" r="10" fill="#ffc928" />
+  <!-- straw tufts poking out of the face -->
+  <polygon points="82,104 60,96 72,112" fill="#ffc928" />
+  <polygon points="158,104 180,96 168,112" fill="#ffc928" />
+  <polygon points="84,126 62,130 76,138" fill="#ffc928" />
+  <polygon points="156,126 178,130 164,138" fill="#ffc928" />
+  <!-- burlap head -->
+  <circle cx="120" cy="112" r="40" fill="#fff1d0" />
+  <g class="blink">
+    <circle cx="106" cy="110" r="5" fill="#1b1530" />
+    <circle cx="134" cy="110" r="5" fill="#1b1530" />
+  </g>
+  <circle cx="120" cy="122" r="3.5" fill="#d99a00" />
+  <circle cx="94" cy="128" r="6" fill="#ff2e63" fill-opacity=".55" />
+  <circle cx="146" cy="128" r="6" fill="#ff2e63" fill-opacity=".55" />
+  <path d="M104 132 Q120 144 136 132" fill="none" stroke-width="4" />
+  <path d="M112 134 v7 M120 137 v7 M128 134 v7" fill="none" stroke-width="3" />
+  <!-- straw hat -->
+  <ellipse cx="120" cy="76" rx="66" ry="12" fill="#ffc928" />
+  <path d="M84 76 Q86 38 120 36 Q154 38 156 76 Z" fill="#ffc928" />
+  <rect x="86" y="62" width="68" height="9" rx="3" fill="#ff2e63" />
+  <!-- idea: a lightbulb that popped out of the hat -->
+  <g class="wiggle">
+    <path d="M148 10 L156 4 M150 22 L160 20 M112 10 L104 4" fill="none" stroke-width="4" />
+    <rect x="124" y="30" width="12" height="10" rx="2" fill="#a9b6c8" />
+    <circle cx="130" cy="20" r="13" fill="#ffdb5c" />
+    <path d="M125 22 l2.5 -4 l2.5 4 l2.5 -4 l2.5 4" fill="none" stroke-width="2.5" />
+  </g>
+</svg>
+
+<style>
+  .mascot { width: 100%; height: auto; display: block; overflow: visible; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: scare-blink 4s infinite;
+    }
+    .wiggle {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: scare-wiggle 2.5s ease-in-out infinite;
+    }
+    @keyframes scare-blink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+    @keyframes scare-wiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+  }
+</style>
