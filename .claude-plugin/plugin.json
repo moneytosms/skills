@@ -1,7 +1,7 @@
 {
   "name": "moneytosms-skills",
   "version": "1.0.0",
-  "description": "Agent skills for people on a usage cap: offload one task to Codex or a free model, recall lessons from past sessions, audit your machine, debloat Windows, showcase a repo, build study notes.",
+  "description": "General skills, odd bits and bobs: offload one task to Codex or a free model, recall lessons from past sessions, audit your machine, debloat Windows, showcase a repo, build study notes.",
   "author": {
     "name": "moneytosms",
     "url": "https://github.com/moneytosms"

@@ -1,0 +1,63 @@
+---
+interface Item {
+  id: string;
+  what: string;
+  href: string;
+}
+
+interface Props {
+  items: Item[];
+  heading?: string;
+}
+
+const { items, heading = "The rest of the bag" } = Astro.props;
+---
+
+<section class="rest" aria-labelledby="rest-h">
+  <h2 id="rest-h">{heading}</h2>
+  <ul class="rest__list">
+    {items.map((item) => (
+      <li class="rest__item">
+        <a href={item.href}><code>/{item.id}</code></a>
+        <span>{item.what}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .rest { margin-top: 3.5rem; }
+  .rest h2 {
+    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .rest__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .rest__item {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .rest__item span {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+
+  .rest__item code {
+    background: var(--road);
+    color: var(--ink);
+    padding: 0.1rem 0.45rem;
+    border-radius: 3px;
+  }
+
+  .rest__item a:hover code {
+    color: var(--ruby);
+  }
+</style>

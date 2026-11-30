@@ -1,0 +1,131 @@
+---
+interface Props {
+  npx?: string;
+}
+
+const { npx = "npx skills add moneytosms/skills" } = Astro.props;
+---
+
+<section class="gate" id="install" aria-labelledby="install-h">
+  <h2 id="install-h">Install</h2>
+
+  <div class="gate__bar" data-copy>
+    <code id="install-cmd">{npx}</code>
+    <button type="button" class="copy" data-copy-target="install-cmd" hidden>Copy</button>
+  </div>
+
+  <details open>
+    <summary><strong>Claude Code plugin</strong> <span class="muted">updates itself</span></summary>
+    <pre><code>/plugin install moneytosms-skills --marketplace moneytosms/skills</code></pre>
+    <p class="muted">Or from your shell: <code>claude plugin marketplace add moneytosms/skills</code>, then <code>claude plugin install moneytosms-skills@moneytosms</code>.</p>
+  </details>
+
+  <details open>
+    <summary><strong>Any agent, editable files</strong> <span class="muted">manual updates</span></summary>
+    <pre><code>{npx}</code></pre>
+    <p class="muted">One skill only: <code>{npx} --skill offload</code>.</p>
+  </details>
+
+  <details open>
+    <summary><strong>By hand</strong></summary>
+    <pre><code>git clone https://github.com/moneytosms/skills
+ln -s "$PWD/skills/skills/offload" ~/.claude/skills/offload</code></pre>
+  </details>
+
+  <p>
+    <code>/offload</code> needs the backends it calls: <code>codex</code> (logged in), <code>agy</code> or <code>opencode</code>. The others need only Claude Code.
+  </p>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-copy-target]");
+
+  if (navigator.clipboard) {
+    for (const btn of buttons) {
+      btn.hidden = false;
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.copyTarget ?? "");
+        try {
+          await navigator.clipboard.writeText(target?.textContent ?? "");
+          btn.textContent = "Copied";
+        } catch {
+          btn.textContent = "Select it";
+        }
+        setTimeout(() => {
+          btn.textContent = "Copy";
+        }, 1600);
+      });
+    }
+  }
+</script>
+
+<style>
+  .gate {
+    background: var(--emerald-soft);
+    border: 1px solid var(--emerald);
+    border-radius: 12px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    color: var(--ink);
+  }
+
+  .gate h2 {
+    font-size: 1.9rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .gate__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--emerald);
+    color: var(--paper);
+    border-radius: 6px;
+    padding: 0.8rem 0.9rem 0.8rem 1rem;
+    overflow-x: auto;
+    margin-bottom: 1.25rem;
+  }
+
+  .gate__bar code {
+    background: none;
+    padding: 0;
+    white-space: nowrap;
+    color: var(--paper);
+    font-size: 0.92rem;
+  }
+
+  .gate__bar code::before {
+    content: "$ ";
+    opacity: 0.7;
+  }
+
+  .copy {
+    font: 500 0.78rem var(--sans);
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgba(253, 247, 228, 0.5);
+    border-radius: 4px;
+    padding: 0.3rem 0.65rem;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .copy:hover {
+    border-color: var(--paper);
+  }
+
+  details {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.75rem 0;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  .muted {
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+</style>

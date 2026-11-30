@@ -3,24 +3,24 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/moneytosms/skills/main/assets/readme/skills-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/moneytosms/skills/main/assets/readme/skills-light.svg">
-      <img alt="/skills: agent skills for people on a usage cap" src="https://raw.githubusercontent.com/moneytosms/skills/main/assets/readme/skills-light.svg" width="100%">
+      <img alt="/skills: general skills, odd bits and bobs" src="https://raw.githubusercontent.com/moneytosms/skills/main/assets/readme/skills-light.svg" width="100%">
     </picture>
   </a>
 </p>
 
-# Skills For People On A Usage Cap
+# General Skills, Odd Bits And Bobs
 
 [![skills.sh](https://skills.sh/b/moneytosms/skills)](https://skills.sh/moneytosms/skills)
 
-My Claude Code skills, straight from my `~/.claude`.
+A grab bag of small Claude Code skills, collected and built from here and there. Some are useful, some are weird, all of them started as "I keep doing this by hand."
 
-I'm on a Pro plan, and I kept running out of usage by midweek. Not on thinking, on legwork: reading files, grepping, summarizing logs, running tests. These skills move that legwork somewhere cheaper and keep my best model for the decisions.
-
-Every one is manual. You type the slash command, nothing fires on its own. They're small, readable and easy to bend to your own setup. Fork them.
+Every one is manual. You type the slash command, nothing fires on its own. They're short, readable and easy to bend. Fork them, steal the bits you like.
 
 **[Website](https://moneytosms.github.io/skills/)** · **[Guide](https://moneytosms.github.io/skills/guide/)**
 
-## Installation (30-second setup)
+## Install
+
+Pick whichever road suits you. There's no place like `~/.claude`.
 
 <details open>
 <summary><strong>Claude Code plugin</strong> (updates itself)</summary>
@@ -59,55 +59,34 @@ ln -s "$PWD/skills/skills/offload" ~/.claude/skills/offload
 
 </details>
 
-`/offload` needs the backends it calls: `codex` (logged in), `agy` or `opencode`. The others need only Claude Code.
+`/offload` needs the backends it calls: `codex` (logged in), `agy` or `opencode`. The rest need only Claude Code.
 
-## Why These Skills Exist
+## The Bag
 
-Each one fixes a way I was wasting usage.
+### `/offload`: when the legwork eats your limit
 
-### #1: I'm Burning My Limit On Grep And File Reading
-
-> "The three great virtues of a programmer: laziness, impatience, and hubris."
->
-> Larry Wall, _Programming Perl_
-
-**The Problem.** Half of a coding session is legwork: summarize this file, find every use of that function, explain this log. My best model does it at full price, and on a Pro plan that's the week's limit gone by Wednesday.
-
-**The Fix** is [`/offload`](./skills/offload/SKILL.md). It hands one low-judgment task to a model that isn't Claude: Codex on `gpt-6-luna`, Antigravity on Gemini Flash, or a free opencode model for public repos. Claude writes the prompt, reads a short answer back, and spot-checks the `file:line` refs.
+Summaries, greps and log explanations are cheap work at full model prices. `/offload` hands one low-judgment task to a model that isn't Claude: Codex on `gpt-6-luna`, Antigravity on Gemini Flash, or a free opencode model for public repos. Claude writes the prompt, reads a short answer back and spot-checks the `file:line` refs.
 
 ```
 /offload codex summarize desktop/.config/hypr/hyprland.lua
 offload codex (gpt-6-luna) DONE in 50s. Full answer: .../answer.md
-- Loading: runs Omarchy's defaults, then personal monitor, input, bindings ... (hyprland.lua:3-36)
 ```
 
 It refuses prompts that look like they hold a secret, free models on repos it can't confirm are public, and edits on a dirty tree.
 
-### #2: My Agent Keeps Making The Same Mistakes
+### `/recall`: when the agent keeps repeating itself
 
-> "Those who cannot remember the past are condemned to repeat it."
->
-> George Santayana, _The Life of Reason_
+Same failed command, same retry loop, same correction typed last week. `/recall` mines past sessions for failed and blocked tool calls, retry loops, heavy sessions and your corrections. Scripts count, Haiku reads, Claude judges. You get a ranked report with evidence, and it writes only the fixes you approve.
 
-**The Problem.** The same failed command, the same retry loop, the same correction I typed last week. Every repeat costs tokens, and memory files grow until nobody reads them.
+### `/tuneup`: when the machine is slow and nobody knows why
 
-**The Fix** is [`/recall`](./skills/recall/SKILL.md). It mines past sessions for failed and blocked tool calls, retry loops, heavy sessions and your corrections. Cheap scripts count, Haiku reads, Claude judges. You get a ranked, evidence-backed report, and it writes only the fixes you approve, within line budgets.
+A swarm of read-only Haiku agents audits hardware, firmware, crash logs, disk, software and services on Linux, macOS or Windows. You get a ranked report with safety tiers, then only the fixes you approve, each previewed and measured.
 
-### #3: My Machine Is Slow And I Don't Know Why
+### The Rest
 
-> "Premature optimization is the root of all evil."
->
-> Donald Knuth, _Structured Programming with go to Statements_
-
-**The Problem.** Crashes, a full disk, slow boot. Guessing at fixes wastes a session, and a wrong deletion costs far more than a slow audit.
-
-**The Fix** is [`/tuneup`](./skills/tuneup/SKILL.md). A swarm of read-only Haiku agents audits hardware, firmware, crash logs, disk, software and services on Linux, macOS or Windows. You get a ranked report with safety tiers, then only the fixes you approve, each previewed and measured.
-
-## Other Skills I Use
-
-- [`/project-showcase`](./skills/project-showcase/SKILL.md): turns a repo into a landing page, a searchable guide, a redesigned README and repo metadata. [This repo's site](https://moneytosms.github.io/skills/) is its output.
-- [`/study-notes-builder`](./skills/study-notes-builder/SKILL.md): builds one polished PDF of exam-oriented study notes from lecture slides, notes or a topic list, with Typst.
-- [`/windows-cleanup`](./skills/windows-cleanup/SKILL.md): in-place Windows debloat that keeps your games, saves and configs. Read-only Haiku scans, an interview about what stays, then a phased PowerShell plan you run yourself, checked by a read-only safety pass first.
+- [`/project-showcase`](./skills/project-showcase/SKILL.md): turns a repo into a landing page, a searchable guide, a redesigned README and repo metadata. [This site](https://moneytosms.github.io/skills/) is its output.
+- [`/study-notes-builder`](./skills/study-notes-builder/SKILL.md): builds one polished PDF of study notes from lecture slides, notes or a topic list, with Typst.
+- [`/windows-cleanup`](./skills/windows-cleanup/SKILL.md): in-place Windows debloat that keeps your games, saves and configs. Read-only scans, an interview about what stays, then a phased PowerShell plan you run yourself.
 
 ## License
 

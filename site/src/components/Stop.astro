@@ -1,0 +1,112 @@
+---
+interface Props {
+  id: string;
+  n: number;
+  title: string;
+  problem: string;
+  fix: string;
+  skill: string;
+  skillHref: string;
+  route: string[];
+  proof: string;
+}
+
+const { id, n, title, problem, fix, skill, skillHref, route, proof } = Astro.props;
+---
+
+<section class="stop" id={id} aria-labelledby={`${id}-h`}>
+  <p class="stop__n">Stop {n}</p>
+  <h2 id={`${id}-h`}>{title}</h2>
+  <p><strong>The problem.</strong> {problem}</p>
+  <p><strong>The fix</strong> is <a href={skillHref}><code>/{skill}</code></a>. {fix}</p>
+  <ol class="route" aria-label={`Work moves to: ${route.join(", ")}`}>
+    <li class="route__start"><code>/{skill}</code></li>
+    {route.map((r) => (
+      <>
+        <li class="route__arrow" aria-hidden="true">→</li>
+        <li class="route__hop">{r}</li>
+      </>
+    ))}
+  </ol>
+  <p class="proof"><span class="proof__label">Proof</span> {proof}</p>
+</section>
+
+<style>
+  .stop {
+    padding-top: 2.5rem;
+    margin-top: 3rem;
+    border-top: 2px solid var(--mortar);
+    scroll-margin-top: 4.5rem;
+  }
+
+  .stop__n {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ruby);
+    margin-bottom: 0.5rem;
+  }
+
+  .stop__n::before {
+    content: "";
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 0.5em;
+    background: var(--road);
+    border: 1px solid var(--mortar);
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+    margin-bottom: 1.1rem;
+    text-wrap: balance;
+  }
+
+  .route {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.55rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+  }
+
+  .route__start code {
+    background: var(--road);
+    border: none;
+    color: var(--ink);
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  .route__hop {
+    border: 1.5px solid var(--emerald);
+    color: var(--emerald);
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+  }
+
+  .route__arrow {
+    color: var(--mortar);
+    font-weight: 600;
+  }
+
+  .proof {
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    border-left: 3px solid var(--road);
+    padding-left: 0.8rem;
+    margin: 0;
+  }
+
+  .proof__label {
+    font-weight: 600;
+    color: var(--ink);
+    margin-right: 0.35rem;
+  }
+</style>

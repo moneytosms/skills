@@ -1,17 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" role="img" aria-labelledby="t d">
-  <title id="t">skills</title>
-  <desc id="d">Wordmark: /skills, agent skills for people on a usage cap, with an illustrative usage meter that stays nearly full.</desc>
-  <rect width="1200" height="300" rx="18" fill="#fbf8f2"/>
-  <text x="72" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="96" font-weight="600" letter-spacing="-3" fill="#211c17"><tspan fill="#b4561b">/</tspan>skills</text>
-  <text x="76" y="200" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="30" fill="#6b625a">Agent skills for people on a usage cap.</text>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#6b625a">
-    <text x="660" y="104">claude usage, without</text>
-    <rect x="884" y="94" width="244" height="10" rx="5" fill="#e4ddd2"/>
-    <rect x="884" y="94" width="36" height="10" rx="5" fill="#cbc3b8"/>
-    <text x="660" y="140">with these skills</text>
-    <rect x="884" y="130" width="244" height="10" rx="5" fill="#e4ddd2"/>
-    <rect x="884" y="130" width="222" height="10" rx="5" fill="#b4561b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="/skills: general skills, odd bits and bobs">
+  <rect width="1280" height="320" fill="#f4ebd8"/>
+  <rect x="0" y="0" width="1280" height="14" fill="#0f6b4f"/>
+  <g transform="translate(72 74) scale(0.42)">
+    <rect width="512" height="512" rx="96" fill="#0f6b4f"/>
+    <path d="M256 84 L352 318 L160 318 Z" fill="#1d2a24"/>
+    <ellipse cx="256" cy="322" rx="132" ry="26" fill="#b3223a"/>
+    <path d="M196 290 Q256 306 316 290 L322 312 Q256 328 190 312 Z" fill="#b3223a"/>
+    <circle cx="160" cy="398" r="24" fill="#f4ebd8"/>
+    <circle cx="256" cy="398" r="24" fill="#f4ebd8"/>
+    <circle cx="352" cy="398" r="24" fill="#f4ebd8"/>
   </g>
-  <line x1="72" y1="246" x2="1128" y2="246" stroke="#e4ddd2" stroke-width="2"/>
-  <text x="72" y="276" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#6b625a">/offload  /recall  /tuneup  /project-showcase  /study-notes-builder</text>
+  <text x="330" y="168" font-family="Newsreader, Georgia, serif" font-size="96" fill="#1d2a24">/skills</text>
+  <text x="334" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#b3223a">general skills, odd bits and bobs</text>
+  <text x="334" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#4f5d55">/offload  /recall  /tuneup  /project-showcase  /study-notes-builder</text>
 </svg>
