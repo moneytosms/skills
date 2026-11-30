@@ -1,9 +1,9 @@
 <p>
   <a href="https://moneytosms.github.io/skills/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/moneytosms/skills/main/assets/readme/skills-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/moneytosms/skills/main/assets/readme/skills-light.svg">
-      <img alt="/skills: general skills, odd bits and bobs" src="https://raw.githubusercontent.com/moneytosms/skills/main/assets/readme/skills-light.svg" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/skills-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/skills-light.svg">
+      <img alt="/skills: general skills, odd bits and bobs" src="./assets/readme/skills-light.svg" width="100%">
     </picture>
   </a>
 </p>
