@@ -9,8 +9,15 @@
     {
       "name": "moneytosms-skills",
       "source": "./",
+      "description": "Manual skills that move work off your most expensive model: offload, recall, tuneup, windows-cleanup, project-showcase, study-notes-builder.",
       "category": "productivity",
-      "keywords": ["skills", "usage-limits", "delegation", "codex", "haiku"]
+      "keywords": [
+        "skills",
+        "usage-limits",
+        "delegation",
+        "codex",
+        "haiku"
+      ]
     }
   ]
 }

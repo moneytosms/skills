@@ -83,19 +83,7 @@ offload codex (gpt-6-luna) DONE in 50s. Full answer: .../answer.md
 
 It refuses prompts that look like they hold a secret, free models on repos it can't confirm are public, and edits on a dirty tree.
 
-### #2: Big Tasks Eat My Best Model
-
-> "Adding manpower to a late software project makes it later."
->
-> Fred Brooks, _The Mythical Man-Month_
-
-**The Problem.** A multi-ticket change means research, reading, editing and test runs. If the expensive model does all of it, it spends its context on file dumps instead of decisions.
-
-
-> [!TIP]
-> A lean worker starts at about 5k tokens of context instead of about 36k for a full subagent.
-
-### #3: My Agent Keeps Making The Same Mistakes
+### #2: My Agent Keeps Making The Same Mistakes
 
 > "Those who cannot remember the past are condemned to repeat it."
 >
@@ -105,7 +93,7 @@ It refuses prompts that look like they hold a secret, free models on repos it ca
 
 **The Fix** is [`/recall`](./skills/recall/SKILL.md). It mines past sessions for failed and blocked tool calls, retry loops, heavy sessions and your corrections. Cheap scripts count, Haiku reads, Claude judges. You get a ranked, evidence-backed report, and it writes only the fixes you approve, within line budgets.
 
-### #4: My Machine Is Slow And I Don't Know Why
+### #3: My Machine Is Slow And I Don't Know Why
 
 > "Premature optimization is the root of all evil."
 >

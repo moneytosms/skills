@@ -6,6 +6,7 @@ const repoName = "skills";
 export default {
   name: "skills",
   tagline: "Agent skills for people on a usage cap.",
+  description: "Manual Claude Code skills that move legwork off your most expensive model: offload one task to Codex or a free model, recall lessons from past sessions.",
   owner,
   repoName,
   branch: "main",
