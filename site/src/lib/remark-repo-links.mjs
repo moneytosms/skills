@@ -22,8 +22,8 @@ export function rewriteRepoLinks() {
 
     walk(tree, (node) => {
       if (node.type === "html") {
-        // Raw <img src="./x"> (GitHub README banners) needs the same raw-bytes URL.
-        node.value = node.value.replace(/(<img\b[^>]*?\ssrc=")(?!\w+:|\/\/|#)([^"]+)"/gi, (_, pre, src) => {
+        // Raw <img src="./x"> and <source srcset="./x"> (GitHub README banners) need the same raw-bytes URL.
+        node.value = node.value.replace(/(<(?:img|source)\b[^>]*?\s(?:src|srcset)=")(?!\w+:|\/\/|#)([^"]+)"/gi, (_, pre, src) => {
           const repoPath = path.posix.normalize(path.posix.join(fromDir.split(path.sep).join("/"), src));
           return repoPath.startsWith("..") ? _ : `${pre}${RAW_URL}/${repoPath}"`;
         });
