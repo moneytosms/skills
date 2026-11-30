@@ -90,10 +90,6 @@ const funnel = [
   <div class="copy">
     <p class="kicker">a grab bag of Claude Code skills</p>
     <h1>Somewhere over the <span class="hl">usage limit</span>.</h1>
-    <p class="lede">
-      Six small, manual skills that hand off chores, learn from past sessions, tune up your machine, and make your repos look good.
-      You type the slash command; nothing runs on its own. Follow the yellow brick road.
-    </p>
     <div class="ctas">
       <a class="btn" href="#offload">Follow the road ↓</a>
       <a class="btn btn--emerald" href="#install">Install</a>
@@ -233,7 +229,7 @@ const funnel = [
     transform: rotate(-2deg);
   }
   h1 {
-    margin: 0.7rem 0 0;
+    margin: 3.4rem 0 0;
     font-size: clamp(2.8rem, 1.5rem + 6vw, 6.5rem);
     line-height: 0.98;
     color: var(--ink);
@@ -249,19 +245,7 @@ const funnel = [
     text-decoration-thickness: 0.08em;
     text-underline-offset: 0.14em;
   }
-  .lede {
-    max-width: var(--text);
-    margin: 1.2rem auto 1.7rem;
-    font-size: 1.15rem;
-    color: var(--ink);
-    background: var(--paper);
-    border: 3px solid var(--outline);
-    border-radius: 18px;
-    box-shadow: var(--shadow-sm);
-    padding: 0.8rem 1.2rem;
-    position: relative;
-  }
-  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+  .ctas { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
 
   /* How-it-works sticker */
   .meter-wrap { position: relative; max-width: 34rem; margin: 2.6rem auto 0; }
@@ -336,8 +320,6 @@ const funnel = [
   @media (prefers-reduced-motion: no-preference) {
     .arc path { animation: draw 1.6s var(--ease-out) both; animation-delay: calc(var(--i) * 0.12s); }
     .cloud__drift { animation: drift var(--d) ease-in-out infinite alternate; }
-    .fill { animation: grow 1.4s var(--ease-out) both; }
-    .fill--b { animation-delay: 0.5s; }
     .twister { animation: sway 4s ease-in-out infinite alternate; }
     .band { transform-box: fill-box; transform-origin: center; animation: wobble 1.8s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.2s); }
     .streak { animation: streak 0.9s linear infinite; }
@@ -346,7 +328,6 @@ const funnel = [
 
   @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
-  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes sway { from { transform: translateX(-6px) rotate(-1.5deg); } to { transform: translateX(6px) rotate(1.5deg); } }
   @keyframes wobble { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
   @keyframes streak { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -40; } }
