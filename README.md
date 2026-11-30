@@ -63,9 +63,9 @@ ln -s "$PWD/skills/skills/offload" ~/.claude/skills/offload
 
 ## The Bag
 
-### `/offload`: when the legwork eats your limit
+### `/offload`: when the chores pile up
 
-Summaries, greps and log explanations are cheap work at full model prices. `/offload` hands one low-judgment task to a model that isn't Claude: Codex on `gpt-6-luna`, Antigravity on Gemini Flash, or a free opencode model for public repos. Claude writes the prompt, reads a short answer back and spot-checks the `file:line` refs.
+Summaries, greps and log explanations don't need your main model or a bite of your usage. `/offload` hands one low-judgment task to a model that isn't Claude: Codex on `gpt-6-luna`, Antigravity on Gemini Flash, or a free opencode model for public repos. Claude writes the prompt, reads a short answer back and spot-checks the `file:line` refs.
 
 ```
 /offload codex summarize desktop/.config/hypr/hyprland.lua

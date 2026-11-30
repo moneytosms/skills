@@ -8,20 +8,24 @@
   color-scheme: light dark;
   --hue: 60;
 
-  --background: light-dark(oklch(0.975 0.006 var(--hue)), oklch(0.19 0.02 var(--hue)));
-  --canvas-top: light-dark(oklch(0.995 0.003 var(--hue)), oklch(0.19 0.02 var(--hue)));
-  --canvas-bottom: light-dark(oklch(0.945 0.014 var(--hue)), oklch(0.235 0.032 var(--hue)));
-  --foreground: light-dark(oklch(0.25 0.02 var(--hue)), oklch(0.985 0.002 var(--hue)));
-  --card: light-dark(oklch(0.997 0.002 var(--hue)), oklch(0.255 0.026 var(--hue)));
-  --primary: light-dark(oklch(0.46 0.15 var(--hue)), oklch(0.78 0.11 var(--hue)));
-  --primary-hover: light-dark(oklch(0.4 0.14 var(--hue)), oklch(0.835 0.09 var(--hue)));
-  --primary-soft: light-dark(oklch(0.93 0.035 var(--hue)), oklch(0.34 0.055 var(--hue)));
-  --primary-foreground: light-dark(oklch(0.997 0.002 var(--hue)), oklch(0.19 0.02 var(--hue)));
-  --muted: light-dark(oklch(0.955 0.01 var(--hue)), oklch(0.31 0.03 var(--hue)));
-  --muted-foreground: light-dark(oklch(0.45 0.02 var(--hue)), oklch(0.72 0.012 var(--hue)));
-  --border: light-dark(oklch(0.87 0.018 var(--hue)), oklch(0.85 0.03 var(--hue) / 20%));
-  --input: light-dark(oklch(0.83 0.022 var(--hue)), oklch(0.85 0.03 var(--hue) / 28%));
-  --ring: light-dark(oklch(0.53 0.15 var(--hue)), oklch(0.78 0.11 var(--hue)));
+  /* Oz palette, mirrors yellow-road.css so the guide reads as the same site. */
+  --background: light-dark(#fff8ea, #0c1a24);
+  --canvas-top: light-dark(#fff8ea, #0c1a24);
+  --canvas-bottom: light-dark(#ffefcc, #13283a);
+  --foreground: light-dark(#1b1530, #fff6e0);
+  --card: light-dark(#fffdf6, #13283a);
+  --primary: light-dark(#e8174f, #ff5c86);
+  --primary-hover: light-dark(#b8103d, #ff86a5);
+  --primary-soft: light-dark(#ffe1a0, #3a3010);
+  --primary-foreground: #fff;
+  --muted: light-dark(#fff1d0, #0f2230);
+  --muted-foreground: light-dark(#4d4566, #b9c7d4);
+  --border: light-dark(#f1dca8, #22405a);
+  --input: light-dark(#e3c98a, #2c4f6c);
+  --ring: light-dark(#e8174f, #ff5c86);
+  --outline: #1b1530;
+  --road: #ffc928;
+  --emerald: light-dark(#00a362, #2fe39a);
 
   /* Status colours: always pair with a text label or icon, never colour alone. */
   --ok: light-dark(oklch(0.42 0.1 152), oklch(0.85 0.1 155));
@@ -36,7 +40,7 @@
   --radius: 0.375rem;
   --font-sans: "Geist Variable", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-  --font-serif: "Newsreader", Georgia, serif;
+  --font-serif: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
 
   /* Layout */
   --gutter: 16px;
@@ -79,9 +83,7 @@ html {
 body {
   margin: 0;
   background-color: var(--background);
-  background-image:
-    radial-gradient(ellipse 70% 38% at 95% 4%, var(--primary-soft), transparent 78%),
-    linear-gradient(to bottom, var(--canvas-top), var(--canvas-bottom));
+  background-image: linear-gradient(to bottom, var(--canvas-top), var(--canvas-bottom));
   background-repeat: no-repeat;
   background-attachment: fixed;
   color: var(--foreground);
@@ -99,10 +101,10 @@ h1, h2, h3, h4 {
   text-wrap: balance;
   margin: 0;
 }
-h1, h2 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.005em; }
 p { margin: 0; text-wrap: pretty; }
-a { color: var(--primary); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
-a:hover { color: var(--primary-hover); text-decoration-thickness: 2px; }
+a { color: var(--foreground); text-decoration-color: var(--primary); text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+a:hover { color: var(--primary); }
 img, svg { display: block; max-width: 100%; }
 code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
 ::selection { background: var(--primary-soft); color: var(--foreground); }
@@ -154,8 +156,9 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
 pre.astro-code, .code {
   margin: 0;
   padding: 1.1rem 1.25rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  border-radius: 12px;
+  border: 2px solid var(--outline);
+  box-shadow: 3px 3px 0 var(--outline);
   overflow-x: auto;
   font-size: 0.82rem;
   line-height: 1.65;

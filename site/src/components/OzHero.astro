@@ -89,9 +89,9 @@ const funnel = [
 
   <div class="copy">
     <p class="kicker">a grab bag of Claude Code skills</p>
-    <h1>Somewhere over the <span class="hl">token limit</span>.</h1>
+    <h1>Somewhere over the <span class="hl">slash command</span>.</h1>
     <p class="lede">
-      Six small, manual skills that stretch your usage, fix repeat mistakes, and make your repos look good.
+      Six small, manual skills that hand off chores, learn from past sessions, tune up your machine, and make your repos look good.
       You type the slash command; nothing runs on its own. Follow the yellow brick road.
     </p>
     <div class="ctas">
@@ -101,19 +101,12 @@ const funnel = [
 
     <div class="meter-wrap">
       <div class="meter sticker">
-        <h2 class="meter__title">Your weekly limit</h2>
-        <div class="scale"><span>Monday</span><span>Sunday</span></div>
-        <div class="row">
-          <span class="row__lbl">without</span>
-          <div class="track"><div class="fill fill--ruby fill--a" style="width: 40%"></div></div>
-        </div>
-        <p class="cap">gone by Wednesday</p>
-        <div class="row">
-          <span class="row__lbl">with these</span>
-          <div class="track"><div class="fill fill--emerald fill--b" style="width: 92%"></div></div>
-        </div>
-        <p class="cap">lasts till Sunday</p>
-        <p class="note">An illustration, not a measurement.</p>
+        <h2 class="meter__title">How every skill works</h2>
+        <ol class="rules">
+          <li>You type the slash command.</li>
+          <li>It looks before it touches anything.</li>
+          <li>Nothing changes until you say so.</li>
+        </ol>
       </div>
 
       <div class="twister" aria-hidden="true">
@@ -270,7 +263,7 @@ const funnel = [
   }
   .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
 
-  /* Usage meter sticker */
+  /* How-it-works sticker */
   .meter-wrap { position: relative; max-width: 34rem; margin: 2.6rem auto 0; }
   .meter {
     position: relative;
@@ -283,21 +276,7 @@ const funnel = [
     transform: rotate(1deg);
   }
   .meter__title { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1.1; margin: 0 0 0.6rem; }
-  .scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.8rem; color: var(--ink-2); }
-  .row { display: grid; grid-template-columns: 6.6rem 1fr; align-items: center; gap: 0.6rem; margin-top: 0.7rem; }
-  .row__lbl { font-family: var(--display); font-size: 1.05rem; }
-  .track {
-    height: 2.3rem;
-    background: var(--well);
-    border: 3px solid var(--outline);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .fill { height: 100%; border-radius: 999px; transform-origin: left center; }
-  .fill--ruby { background: var(--ruby-bg); }
-  .fill--emerald { background: var(--emerald-bg); }
-  .cap { margin: 0.35rem 0 0 7.2rem; font-family: var(--display); font-size: 1rem; }
-  .note { margin: 0.8rem 0 0; font-size: 0.78rem; font-style: italic; color: var(--ink-2); }
+  .rules { margin: 0; padding-left: 1.4rem; font-family: var(--display); font-size: 1.15rem; line-height: 1.6; }
 
   /* Tornado and farmhouse: only on wide screens, beside the meter card. */
   .twister, .farm { position: absolute; display: none; }

@@ -1,16 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="/skills: general skills, odd bits and bobs">
-  <rect width="1280" height="320" fill="#14201a"/>
-  <rect x="0" y="0" width="1280" height="14" fill="#0f6b4f"/>
-  <g transform="translate(72 74) scale(0.42)">
-    <rect width="512" height="512" rx="96" fill="#0f6b4f"/>
-    <path d="M256 84 L352 318 L160 318 Z" fill="#1d2a24"/>
-    <ellipse cx="256" cy="322" rx="132" ry="26" fill="#b3223a"/>
-    <path d="M196 290 Q256 306 316 290 L322 312 Q256 328 190 312 Z" fill="#b3223a"/>
-    <circle cx="160" cy="398" r="24" fill="#f4ebd8"/>
-    <circle cx="256" cy="398" r="24" fill="#f4ebd8"/>
-    <circle cx="352" cy="398" r="24" fill="#f4ebd8"/>
-  </g>
-  <text x="330" y="168" font-family="Newsreader, Georgia, serif" font-size="96" fill="#f4ebd8">/skills</text>
-  <text x="334" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#e5657a">general skills, odd bits and bobs</text>
-  <text x="334" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#b9c4bb">/offload  /recall  /tuneup  /project-showcase  /study-notes-builder</text>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12324a"/><stop offset="1" stop-color="#0c1a24"/></linearGradient>
+<pattern id="brick" width="56" height="34" patternUnits="userSpaceOnUse"><rect width="56" height="34" fill="#ffc928"/><path d="M0 1h56M0 17h56M1 0v17M29 17v17" stroke="#000" stroke-opacity=".28" stroke-width="2" fill="none"/></pattern></defs>
+<rect width="1280" height="320" fill="url(#sky)"/>
+<path d="M770 280 A290 290 0 0 1 1350 280" fill="none" stroke="#ff2e63" stroke-width="24" opacity="0.55"/>
+<path d="M796 280 A264 264 0 0 1 1324 280" fill="none" stroke="#ff7a1a" stroke-width="24" opacity="0.55"/>
+<path d="M822 280 A238 238 0 0 1 1298 280" fill="none" stroke="#ffc928" stroke-width="24" opacity="0.55"/>
+<path d="M848 280 A212 212 0 0 1 1272 280" fill="none" stroke="#00b36b" stroke-width="24" opacity="0.55"/>
+<g transform="translate(560 70) scale(0.9)" stroke="#1b1530" stroke-width="4" fill="#fff8ea"><path d="M-60 20 a26 26 0 0 1 20 -40 a36 36 0 0 1 64 -6 a26 26 0 0 1 36 40 z"/></g>
+<g transform="translate(1010 70) scale(0.8)" stroke="#1b1530" stroke-width="4" fill="#fff8ea"><path d="M-60 20 a26 26 0 0 1 20 -40 a36 36 0 0 1 64 -6 a26 26 0 0 1 36 40 z"/></g>
+<rect x="0" y="282" width="1280" height="38" fill="url(#brick)" stroke="#1b1530" stroke-width="4"/>
+<text x="64" y="128" font-family="Lilita One, Arial Rounded MT Bold, Arial Black, sans-serif" font-size="112" font-weight="900" fill="#ff2e63" stroke="#1b1530" stroke-width="8" paint-order="stroke" stroke-linejoin="round">/</text>
+<text x="112" y="128" font-family="Lilita One, Arial Rounded MT Bold, Arial Black, sans-serif" font-size="112" font-weight="900" fill="#ffc928" stroke="#1b1530" stroke-width="8" paint-order="stroke" stroke-linejoin="round">skills</text>
+<text x="68" y="174" font-family="Lilita One, Arial Rounded MT Bold, Arial Black, sans-serif" font-size="30" font-weight="700" fill="#fff6e0">general skills, odd bits and bobs</text>
+<g transform="translate(64 194) rotate(-3)"><rect x="3" y="3" width="112" height="38" rx="19" fill="#1b1530"/><rect width="112" height="38" rx="19" fill="#ffc928" stroke="#1b1530" stroke-width="3"/><text x="56" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#1b1530">/offload</text></g>
+<g transform="translate(190 194) rotate(2)"><rect x="3" y="3" width="101" height="38" rx="19" fill="#1b1530"/><rect width="101" height="38" rx="19" fill="#a9b6c8" stroke="#1b1530" stroke-width="3"/><text x="51" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#1b1530">/recall</text></g>
+<g transform="translate(306 194) rotate(-1.5)"><rect x="3" y="3" width="101" height="38" rx="19" fill="#1b1530"/><rect width="101" height="38" rx="19" fill="#ff7a1a" stroke="#1b1530" stroke-width="3"/><text x="51" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#1b1530">/tuneup</text></g>
+<g transform="translate(64 240) rotate(2.5)"><rect x="3" y="3" width="213" height="38" rx="19" fill="#1b1530"/><rect width="213" height="38" rx="19" fill="#00b36b" stroke="#1b1530" stroke-width="3"/><text x="107" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#fff">/project-showcase</text></g>
+<g transform="translate(291 240) rotate(-2)"><rect x="3" y="3" width="247" height="38" rx="19" fill="#1b1530"/><rect width="247" height="38" rx="19" fill="#ff2e63" stroke="#1b1530" stroke-width="3"/><text x="123" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#fff">/study-notes-builder</text></g>
+<g transform="translate(552 240) rotate(1.5)"><rect x="3" y="3" width="202" height="38" rx="19" fill="#1b1530"/><rect width="202" height="38" rx="19" fill="#00b36b" stroke="#1b1530" stroke-width="3"/><text x="101" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#fff">/windows-cleanup</text></g>
 </svg>
