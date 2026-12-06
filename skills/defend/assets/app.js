@@ -34,6 +34,7 @@
   document.querySelectorAll(".levels").forEach(box => {
     box.innerHTML = LEVELS.map((lv, i) => `<button type="button" data-lv="${lv}"${i > built ? " disabled title=\"not built at this level\"" : ""}>${lv}</button>`).join("");
     box.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) setLevel(b.dataset.lv); });
+    if (built < 2) box.insertAdjacentHTML("afterend", `<span class="levels-note">Built at ${D.built}. For more depth, run <code>/defend ${LEVELS.slice(built + 1).join("</code> or <code>/defend ")}</code>.</span>`);
   });
   const saved = store.get("level");
   setLevel(saved && LEVELS.indexOf(saved) <= built ? saved : D.built);

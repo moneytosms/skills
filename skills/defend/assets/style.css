@@ -47,6 +47,7 @@ h3 { font-size: 1.25rem; margin: 1.6em 0 .4em; }
 .levels button { border: 0; background: transparent; color: var(--ink); padding: .35rem .9rem; font: inherit; font-size: .88rem; cursor: pointer; }
 .levels button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .levels button:disabled { opacity: .35; cursor: not-allowed; }
+.levels-note { font-size: .82rem; color: var(--muted); }
 .search { position: relative; flex: 1; min-width: 220px; max-width: 420px; }
 .search input { width: 100%; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: .92rem; }
 .search ul { position: absolute; z-index: 10; left: 0; right: 0; top: 110%; margin: 0; padding: .3rem; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgb(0 0 0 / .12); max-height: 60vh; overflow: auto; }
