@@ -66,7 +66,7 @@ Write `$RUN/proposals.json`:
 ## 4. Report
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/report.py" "$RUN" && xdg-open "$RUN/report.html" 2>/dev/null || true
+python3 "${CLAUDE_SKILL_DIR}/scripts/report.py" "$RUN" && { open "$RUN/report.html" || xdg-open "$RUN/report.html" || start "" "$RUN/report.html"; } 2>/dev/null || true
 ```
 
 Then reply with only: the report path, the top 3 proposals by id and title, the total cost of the miners, and the next step: "reply `apply 1, 3, 7`, `apply all high` or `apply all`."

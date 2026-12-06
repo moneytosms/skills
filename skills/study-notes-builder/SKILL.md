@@ -1,6 +1,7 @@
 ---
 name: study-notes-builder
 description: Build a single polished PDF of detailed, exam-oriented study notes from source material — lecture PDFs/PPTs, existing notes, a syllabus, or just a list of topics. Use when the user asks to "make notes / a cheatsheet / detailed notes / a study guide" for a subject and wants intuition + formulae + worked examples + diagrams + pitfalls, built with Typst. Searches Typst packages for domain diagrams, uses a verified diagram gallery and latest package versions. Starts with a short wizard (note type, engine, visual level), then runs digest/recon → grill → verify-numerics → build → review and delivers a compiled PDF plus modular .typ sources.
+disable-model-invocation: true
 ---
 
 # Study Notes Builder

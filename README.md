@@ -59,7 +59,7 @@ ln -s "$PWD/skills/skills/offload" ~/.claude/skills/offload
 
 </details>
 
-`/offload` needs the backends it calls: `codex` (logged in), `agy` or `opencode`. The rest need only Claude Code.
+What each skill needs besides Claude Code: `/offload` the backends it calls (`codex` logged in, `agy` or `opencode`); `/recall` and `/defend` Python 3; `/study-notes-builder` Typst; `/windows-cleanup` PowerShell 7; `/project-showcase` Node 24 for the site it builds. `/tuneup` needs nothing else.
 
 ## The Bag
 

@@ -2,6 +2,7 @@
 name: project-showcase
 description: >-
   Turn any repo into a public presence: a bespoke landing page designed around what the project is (not a template), a searchable usage guide, a visually designed README, real screenshots and clips, GitHub repo metadata (description, topics, website), published to GitHub Pages. Brainstorms the concept with the user first, then builds whatever fits the project, from SVG motion and video to Three.js scenes and custom navigation. Use when the user wants to document a project, make a landing page or project site, write a usage guide, beautify or redesign a README, set the GitHub repo description/topics, add screenshots/GIFs/demo videos, set up GitHub Pages, or "make this project look good", even if they only name one of those pieces.
+disable-model-invocation: true
 ---
 
 # Project showcase
