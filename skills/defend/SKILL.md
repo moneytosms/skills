@@ -20,7 +20,7 @@ Arguments: `$ARGUMENTS`. First word `cram|standard|deep` sets the level (default
 - **Never quote transcripts.** Use them to understand how the project was built and how hands-off the user was. Paraphrase only when an idea needs it. Strip anything secret-shaped, personal, or off-project.
 - **Read-only on the project**, except: the output dir, and startup commands the user approved. Never edit docs, `.gitignore` or code unasked. Never read `.env*` or print secret values.
 - **No walls of text.** Every page opens with a non-text element; prose comes in short blocks between diagrams, traces, trees, tabs, cards and quizzes. At `deep`, more depth means more layers (tabs, expanders), not longer paragraphs.
-- **Offline and self-contained.** Pages open from `file://` with no network: shared `assets/` only, Mermaid vendored, no CDN links.
+- **Offline and self-contained.** Pages open from `file://` with no network: shared `assets/` only, Mermaid copied into `assets/`, no CDN links (the one exception is app.js's fallback when Mermaid couldn't be downloaded).
 - **Never overwrite silently.** Output dir exists and is non-empty → ask: overwrite, write to `<dir>-<YYYY-MM-DD>`, or abort.
 
 ## Levels
@@ -71,7 +71,11 @@ Done when: every claim headed for a page is verified or labelled, mismatches are
 
 ## 4. Build (you, page by page)
 
-1. Create `$OUT/assets/`: copy `style.css`, `app.js`, `mermaid.min.js` from `${CLAUDE_SKILL_DIR}/assets/`. If the project has its own look, read its tokens from source and plan a `:root` override (see PAGE-FORMAT.md "Look").
+1. Create `$OUT/assets/`: copy `style.css` and `app.js` from `${CLAUDE_SKILL_DIR}/assets/`, then Mermaid (pinned, downloaded once and cached):
+   ```bash
+   M=~/.claude/defend/mermaid-12.4.1.min.js; [ -s "$M" ] || curl -fsSL -o "$M" https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js; cp "$M" "$OUT/assets/mermaid.min.js"
+   ```
+   No network and no cache: leave it out and delete the `<script src="assets/mermaid.min.js">` line from every page; `app.js` then loads Mermaid from the CDN when a page opens, so diagrams need network. Say so in the close. If the project has its own look, read its tokens from source and plan a `:root` override (see PAGE-FORMAT.md "Look").
 2. Write `$OUT/assets/course.js` (strict JSON; pages for this level + the search index of every important file, module, feature and concept).
 3. Write pages in course order, starting from `${CLAUDE_SKILL_DIR}/assets/template.html`, following [PAGE-FORMAT.md](PAGE-FORMAT.md). Write each page fully before the next; after every 2-3 pages, run the check (step 5) so mistakes don't repeat.
 4. Ground it in the user: areas with `hands_off ≥ 0.6` in `$RUN/transcripts/stats.json` get one level more depth and the "you mostly delegated this part" note. If there were no transcripts, treat every area as delegated at `deep`.

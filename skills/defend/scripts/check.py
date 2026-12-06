@@ -2,7 +2,7 @@
 """check.py OUT_DIR [--files LIST] | --self-test
 
 Static check of a generated /defend course. Exits 1 on any problem, printing each one.
-  - assets present: style.css, app.js, course.js, mermaid.min.js
+  - assets present: style.css, app.js, course.js (mermaid.min.js optional)
   - assets/course.js is `window.DEFEND = <strict JSON>;` with title, built, pages, index
   - every page in course.js exists; every index entry's link resolves
   - every internal href/src resolves, including #anchors
@@ -15,7 +15,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
-ASSETS = ["style.css", "app.js", "course.js", "mermaid.min.js"]
+ASSETS = ["style.css", "app.js", "course.js"]  # mermaid.min.js optional: app.js falls back to the CDN
 LEVELS = {"cram", "standard", "deep"}
 
 
@@ -140,7 +140,7 @@ def self_test():
     with tempfile.TemporaryDirectory() as td:
         out = Path(td)
         (out / "assets").mkdir()
-        for a in ASSETS[:2] + ASSETS[3:]:
+        for a in ASSETS[:2]:
             (out / "assets" / a).write_text("")
         (out / "assets" / "course.js").write_text(json.dumps(
             {"title": "T", "built": "cram", "pages": [{"href": "index.html", "title": "Start"}, {"href": "01-run.html", "title": "Run"}],

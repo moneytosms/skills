@@ -112,9 +112,17 @@
     .forEach(el => { if (io) { el.classList.add("reveal"); io.observe(el); } });
 
   // diagrams: nodes may link to pages via `click Node href "page.html"`
-  if (window.mermaid && document.querySelector(".mermaid")) {
+  const draw = () => {
     const dark = matchMedia("(prefers-color-scheme: dark)").matches;
     mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: dark ? "dark" : "neutral", fontFamily: "inherit" });
     mermaid.run({ querySelector: ".mermaid" });
+  };
+  if (document.querySelector(".mermaid")) {
+    if (window.mermaid) draw();
+    else { // no local copy: fall back to the pinned CDN build
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js";
+      s.onload = draw; document.head.append(s);
+    }
   }
 })();
