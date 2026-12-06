@@ -78,6 +78,10 @@ It refuses prompts that look like they hold a secret, free models on repos it ca
 
 Same failed command, same retry loop, same correction typed last week. `/recall` mines past sessions for failed and blocked tool calls, retry loops, heavy sessions and your corrections. Scripts count, Haiku reads, Claude judges. You get a ranked report with evidence, and it writes only the fixes you approve.
 
+### `/defend`: when you built it with AI and can't explain it
+
+Interview tomorrow, hackathon judges in an hour, and you can't say how your own project starts, where a module lives, or why it's fast. `/defend` sends Haiku scouts through the code, docs, git history and your past sessions, checks the docs against the code, runs the startup commands, then builds one offline multipage course: run it, architecture, folder map, components, the stack itself, system design, every decision with its alternatives, and the questions a judge will ask. Pick `cram`, `standard` or `deep`.
+
 ### `/tuneup`: when the machine is slow and nobody knows why
 
 A swarm of read-only Haiku agents audits hardware, firmware, crash logs, disk, software and services on Linux, macOS or Windows. You get a ranked report with safety tiers, then only the fixes you approve, each previewed and measured.

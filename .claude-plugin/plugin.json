@@ -1,7 +1,7 @@
 {
   "name": "moneytosms-skills",
   "version": "1.0.0",
-  "description": "General skills, odd bits and bobs: offload one task to Codex or a free model, recall lessons from past sessions, audit your machine, debloat Windows, showcase a repo, build study notes.",
+  "description": "General skills, odd bits and bobs: offload one task to Codex or a free model, recall lessons from past sessions, audit your machine, debloat Windows, showcase a repo, build study notes, learn and defend a project.",
   "author": {
     "name": "moneytosms",
     "url": "https://github.com/moneytosms"
@@ -20,6 +20,7 @@
     "./skills/tuneup",
     "./skills/windows-cleanup",
     "./skills/project-showcase",
-    "./skills/study-notes-builder"
+    "./skills/study-notes-builder",
+    "./skills/defend"
   ]
 }
