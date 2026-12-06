@@ -31,8 +31,9 @@ code, pre, kbd { font-family: var(--mono); font-size: .9em; }
 #side li a.read::after { content: "✓"; margin-left: auto; opacity: .6; }
 main { padding: 2rem clamp(1rem, 4vw, 3.5rem) 5rem; max-width: calc(var(--measure) + 8rem); }
 main > * { max-width: var(--measure); }
+code { overflow-wrap: anywhere; }
 main > .wide, main > .mermaid, main > .tabs, main > table { max-width: none; }
-@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } #side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); } }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } table { display: block; overflow-x: auto; } #side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); } }
 
 h1 { font-size: 2.6rem; line-height: 1.2; margin: .2em 0 .3em; }
 h2 { font-size: 1.6rem; margin: 2.2em 0 .5em; padding-top: .3em; border-top: 1px solid var(--line); }
@@ -89,7 +90,7 @@ th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--
 th { font-weight: 600; color: var(--muted); }
 .tree { font-family: var(--mono); font-size: .88rem; line-height: 1.7; }
 .tree details { margin-left: 1.1rem; } .tree > details { margin-left: 0; }
-.tree summary { cursor: pointer; } .tree .leaf { margin-left: 1.1rem; display: block; }
+.tree summary { cursor: pointer; } .tree .leaf { margin-left: 1.1rem; display: block; overflow-wrap: anywhere; }
 .tree .leaf span, .tree summary span { font-family: var(--font); color: var(--muted); font-size: .85rem; margin-left: .5rem; }
 
 /* expanders */

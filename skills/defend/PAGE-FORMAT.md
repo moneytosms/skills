@@ -16,7 +16,7 @@ Pages are numbered in reading order. `index.html` is page 00. Levels are cumulat
 | 05 | `05-stack.html` | standard+ (deep: full) | Each language/framework/tool: what it is, why this project picked it, how it's used here (`file:line`), what it costs. |
 | 06 | `06-system-design.html` | deep | Patterns in use, data flow, concurrency, failure modes, performance, security, what breaks at 10× and what you'd change. |
 | 07 | `07-decisions.html` | all (cram: top 5) | One decision card per architectural decision. |
-| 08 | `08-docs-vs-code.html` | standard+ | Every mismatch: doc file, what it claims, what the code does, lesson. Plus "docs that are right" count so silence isn't ambiguous. |
+| 08 | `08-docs-vs-code.html` | all | Every mismatch: doc file, what it claims, what the code does, lesson. Plus "docs that are right" count so silence isn't ambiguous. |
 | 09 | `09-defend.html` | all | All likely questions grouped by theme with model answers, plus a mixed quiz across the course. |
 | — | `glossary.html` | all | Every project-specific and stack term used in the course, one-to-two-sentence definitions, aliases to avoid. |
 

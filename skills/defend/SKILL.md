@@ -29,7 +29,7 @@ Arguments: `$ARGUMENTS`. First word `cram|standard|deep` sets the level (default
 |---|---|---|---|
 | For | interview in ~3 h | knowing it properly | "I wrote this" |
 | Scouts | run, map, architecture, decisions | + one component scout per area, docs, stack (essentials) | + stack (full), design |
-| Pages | 00-03, 07 (top 5), 09, glossary | + 04-* components, 05 stack, 08 docs vs code | + 06 system design, deep layers everywhere |
+| Pages | 00-03, 07 (top 5), 08, 09, glossary | + 04-* components, 05 stack | + 06 system design, deep layers everywhere |
 | Read time (say it on index) | ~1-2 h | ~half a day | days |
 
 Details per page and per level: [PAGE-FORMAT.md](PAGE-FORMAT.md).
@@ -87,7 +87,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/check.py" "$OUT" --files "$RUN/files.txt"
 
 Fix every FAIL and re-run until `check: ok`. It checks assets, `course.js`, links and anchors, tag balance, leftover placeholders, quiz answers, and that every important file from the map scout is mentioned.
 
-Then, if a browser tool is available (chrome-devtools MCP, or Playwright already installed in the project), open each page and fix any console error or diagram that failed to render. If none is available, say so in the close: "static check only".
+Then, if a browser tool is available (chrome-devtools MCP, or Playwright already installed in the project or a sibling `node_modules`), open each page at 1280px and 390px and fix: console errors, Mermaid blocks with no `svg` or a "Syntax error", and horizontal overflow (`scrollWidth > innerWidth`). For full-page screenshots, scroll to the bottom first: sections fade in on scroll and look blank otherwise. If no browser is available, say so in the close: "static check only".
 
 Done when: `check: ok`, and the browser check passed or is reported as not run.
 
