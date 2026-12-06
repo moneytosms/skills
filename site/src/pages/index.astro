@@ -15,6 +15,7 @@ import Lion from "../components/oz/Lion.astro";
 import Wizard from "../components/oz/Wizard.astro";
 import Glinda from "../components/oz/Glinda.astro";
 import Witch from "../components/oz/Witch.astro";
+import Toto from "../components/oz/Toto.astro";
 import { cfg, withBase } from "../lib/source";
 
 const skill = (s: string) => withBase(`guide/skills/${s}/skill/`);
@@ -93,9 +94,22 @@ const skills = [
     route: ["read-only scan", "interview", "your plan"],
     proof: "It never runs the cleanup. You do, line by line.",
   },
+  {
+    id: "defend",
+    mascot: Toto,
+    who: "Toto",
+    accent: "tin",
+    quip: "Pulls back the curtain on your own code.",
+    problem:
+      "You built it with AI, it works, and you can't say how it starts, where a module lives, or why it's fast. The interview is tomorrow.",
+    fix: "Haiku scouts read the code, docs, git history and your past sessions. Claude checks docs against code, runs the startup commands, then writes one offline course: run it, architecture, map, components, the stack, decisions with alternatives, and the questions a judge will ask.",
+    route: ["haiku scouts", "verify", "offline course"],
+    proof: "Every startup command on the page was actually run. Unverified ones say why.",
+  },
 ];
 
 const changelog = [
+  { date: "Dec 6, 2026", text: "defend: new. Learn and defend a project with an offline course, cram to deep." },
   { date: "Nov 27, 2026", text: "windows-cleanup: new. Read-only drive scans, interview, copy-paste debloat plan." },
   { date: "Nov 18, 2026", text: "offload: new. Codex on gpt-6-luna, Antigravity, free opencode models, guarded edits." },
   { date: "Nov 10, 2026", text: "recall and tuneup: new." },
