@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE TITLE}} · {{PROJECT}}</title>
+<link rel="stylesheet" href="assets/style.css">
+<!-- project look: override tokens here, e.g. :root { --accent: #...; --font: ...; } (values read from the project's source) -->
+</head>
+<body>
+<div class="layout">
+<nav id="side" aria-label="Course pages"></nav>
+<main>
+  <div class="toolbar">
+    <div class="levels" role="group" aria-label="Depth"></div>
+    <div class="search"><input type="search" placeholder="Where is…? (press /)" aria-label="Find a module, file or concept"></div>
+  </div>
+
+  <p class="kicker">{{SECTION}}</p>
+  <h1>{{PAGE TITLE}}</h1>
+  <p class="lede">{{One or two sentences: what this page lets you do or answer.}}</p>
+
+  <!-- WIDGET CATALOG. Copy what the page needs, delete the rest. -->
+
+  <!-- level tag: any block with data-level is hidden when the reader picks a lighter level. Untagged = cram. -->
+  <section data-level="standard">
+    <h2 id="example">Heading <span class="level-tag">standard</span></h2>
+    <p>Short paragraph. Lead with the point, then the why.</p>
+  </section>
+
+  <div class="callout why"><p><b>Why:</b> the reason this exists, in one or two sentences.</p></div>
+  <div class="callout warn"><p><b>Gotcha:</b> what bites people here.</p></div>
+
+  <p class="file">src/server/router.ts:42</p>
+  <pre><code>const route = match(req.url); // real excerpt, ≤15 lines</code></pre>
+
+  <pre><code>npm install
+npm run dev</code></pre>
+  <p><span class="badge ok">✅ verified 2026-12-06</span> <span class="badge warn">⚠️ unverified: needs DATABASE_URL</span></p>
+
+  <div class="mermaid">
+flowchart LR
+  UI[Frontend] -->|invoke| Core[Rust core]
+  Core --> DB[(SQLite)]
+  click Core href "04-core.html"
+  </div>
+  <p class="diagram-note">Click a box to open its page.</p>
+
+  <div class="trace">
+    <ol>
+      <li><b>User clicks Save.</b> <code>SaveButton.tsx</code> calls <code>invoke("save")</code>.</li>
+      <li><b>Tauri IPC</b> serializes the args and crosses into Rust.</li>
+      <li><b><code>save()</code></b> in <code>commands.rs</code> validates and writes.</li>
+    </ol>
+  </div>
+
+  <div class="tabs">
+    <div role="tablist"><button role="tab">What it does</button><button role="tab">How it works</button><button role="tab">Under the hood</button></div>
+    <div role="tabpanel"><p>High level.</p></div>
+    <div role="tabpanel"><p>Mid level.</p></div>
+    <div role="tabpanel" data-level="deep"><p>Low level.</p></div>
+  </div>
+
+  <details class="more"><summary>Go deeper: how the borrow checker makes this safe</summary><div><p>…</p></div></details>
+
+  <div class="decision" id="d-tauri">
+    <h3>Tauri over Electron</h3>
+    <p><b>Context:</b> … <b>Decision:</b> … <b>Why:</b> …</p>
+    <div class="alts">
+      <div class="alt chosen"><b>Tauri ✓</b>System webview, Rust backend. ~10 MB binary.</div>
+      <div class="alt"><b>Electron</b>Ships Chromium + Node. ~150 MB, more RAM.</div>
+      <div class="alt"><b>Native (Swift/Qt)</b>Fastest, but one codebase per OS.</div>
+    </div>
+    <p><b>Trade-off accepted:</b> … <b>Would revisit if:</b> …</p>
+    <p class="file">Source: transcripts · README.md · Cargo.toml</p>
+  </div>
+
+  <div class="tree">
+    <details open><summary>src/ <span>app code</span></summary>
+      <span class="leaf">main.rs <span>entry: builds the Tauri app, registers commands</span></span>
+    </details>
+  </div>
+
+  <!-- quiz: options same length, right answer position varies across quizzes; data-answer = 0-based index -->
+  <div class="quiz" data-answer="2">
+    <p class="q">Why does the app start faster than an Electron equivalent?</p>
+    <div class="opts">
+      <button>It precompiles every page to native code</button>
+      <button>It caches the whole UI in a local database</button>
+      <button>It reuses the OS webview, no bundled Chromium</button>
+    </div>
+    <p class="explain">The OS already has a webview loaded; Electron must boot its own Chromium. See <a href="05-stack.html#webview">Stack → webview</a>.</p>
+  </div>
+
+  <details class="more"><summary>❓ “Why not just use Electron?”</summary><div><p><b>Model answer:</b> …</p></div></details>
+
+  <p class="ask">Stuck on something here? Ask Claude in the terminal: it built this course and can explain any part differently.</p>
+  <nav class="pager" aria-label="Previous and next page"></nav>
+</main>
+</div>
+<script src="assets/course.js"></script>
+<script src="assets/mermaid.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

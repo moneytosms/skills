@@ -59,7 +59,7 @@ ln -s "$PWD/skills/skills/offload" ~/.claude/skills/offload
 
 </details>
 
-`/offload` needs the backends it calls: `codex` (logged in), `agy` or `opencode`. The rest need only Claude Code.
+What each skill needs besides Claude Code: `/offload` the backends it calls (`codex` logged in, `agy` or `opencode`); `/recall` and `/defend` Python 3; `/study-notes-builder` Typst; `/windows-cleanup` PowerShell 7; `/project-showcase` Node 24 for the site it builds. `/tuneup` needs nothing else.
 
 ## The Bag
 
@@ -77,6 +77,10 @@ It refuses prompts that look like they hold a secret, free models on repos it ca
 ### `/recall`: when the agent keeps repeating itself
 
 Same failed command, same retry loop, same correction typed last week. `/recall` mines past sessions for failed and blocked tool calls, retry loops, heavy sessions and your corrections. Scripts count, Haiku reads, Claude judges. You get a ranked report with evidence, and it writes only the fixes you approve.
+
+### `/defend`: when you built it with AI and can't explain it
+
+Interview tomorrow, hackathon judges in an hour, and you can't say how your own project starts, where a module lives, or why it's fast. `/defend` sends Haiku scouts through the code, docs, git history and your past sessions, checks the docs against the code, runs the startup commands, then builds one offline multipage course: run it, architecture, folder map, components, the stack itself, system design, every decision with its alternatives, and the questions a judge will ask. Pick `cram`, `standard` or `deep`.
 
 ### `/tuneup`: when the machine is slow and nobody knows why
 

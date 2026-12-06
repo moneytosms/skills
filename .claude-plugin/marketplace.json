@@ -9,7 +9,7 @@
     {
       "name": "moneytosms-skills",
       "source": "./",
-      "description": "Odd bits and bobs: offload, recall, tuneup, windows-cleanup, project-showcase, study-notes-builder.",
+      "description": "Odd bits and bobs: offload, recall, tuneup, windows-cleanup, project-showcase, study-notes-builder, defend.",
       "category": "productivity",
       "keywords": [
         "skills",

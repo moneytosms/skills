@@ -1,0 +1,68 @@
+---
+---
+<svg class="mascot mascot--toto" viewBox="0 0 240 240" aria-hidden="true" focusable="false" stroke="#1b1530" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="120" cy="120" r="108" fill="#a9b6c8" fill-opacity=".3" />
+  <!-- ruby curtain on the right, its corner tugged open by Toto -->
+  <rect x="122" y="14" width="110" height="10" rx="5" fill="#d99a00" />
+  <path d="M136 22 H228 V226 H176 Q186 170 168 132 Q150 96 136 22 Z" fill="#ff2e63" />
+  <path d="M196 34 Q190 120 204 210 M214 30 Q210 110 220 200" fill="none" stroke-width="3" />
+  <!-- what's behind it: a peek of code -->
+  <path d="M66 44 L50 58 L66 72 M100 44 L116 58 L100 72 M89 40 L77 76" fill="none" stroke="#00b36b" stroke-width="6" />
+  <!-- ground shadow -->
+  <ellipse cx="96" cy="218" rx="62" ry="8" fill="#1b1530" fill-opacity=".18" />
+  <!-- tail, wagging -->
+  <g class="wag">
+    <path d="M44 160 Q22 140 30 116" fill="none" stroke-width="10" />
+    <path d="M44 160 Q22 140 30 116" fill="none" stroke="#3a3550" stroke-width="4" />
+  </g>
+  <!-- legs -->
+  <rect x="50" y="182" width="16" height="32" rx="6" fill="#3a3550" />
+  <rect x="72" y="186" width="16" height="28" rx="6" fill="#3a3550" />
+  <rect x="112" y="186" width="16" height="28" rx="6" fill="#3a3550" />
+  <rect x="132" y="182" width="16" height="32" rx="6" fill="#3a3550" />
+  <!-- shaggy body -->
+  <path d="M38 168 Q36 140 62 136 L128 132 Q154 134 156 162 Q156 192 126 194 L64 196 Q38 194 38 168 Z" fill="#3a3550" />
+  <path d="M58 140 l6 -6 l4 7 M84 136 l6 -6 l4 7 M110 134 l6 -6 l4 7" fill="none" stroke-width="3" />
+  <!-- ruby collar with a tag -->
+  <path d="M132 136 Q146 150 158 140" fill="none" stroke="#ff2e63" stroke-width="8" />
+  <circle cx="148" cy="152" r="6" fill="#ffc928" stroke-width="3" />
+  <!-- head, looking up at you -->
+  <g class="tug">
+    <path d="M128 88 L118 58 L144 74 Z" fill="#3a3550" />
+    <path d="M168 76 L184 52 L186 86 Z" fill="#3a3550" />
+    <circle cx="152" cy="110" r="34" fill="#3a3550" />
+    <path d="M128 98 l-6 -4 M134 84 l-4 -6 M172 84 l4 -6" fill="none" stroke-width="3" />
+    <ellipse cx="172" cy="124" rx="18" ry="13" fill="#4d4566" />
+    <ellipse cx="186" cy="118" rx="6" ry="5" fill="#1b1530" />
+    <circle cx="146" cy="104" r="6" fill="#1b1530" />
+    <circle cx="166" cy="100" r="6" fill="#1b1530" />
+    <circle cx="148" cy="102" r="2.2" fill="#fff8ea" stroke="none" />
+    <circle cx="168" cy="98" r="2.2" fill="#fff8ea" stroke="none" />
+    <!-- curtain corner held in the mouth -->
+    <path d="M176 134 Q170 140 162 136" fill="none" stroke-width="3.5" />
+    <path d="M170 134 L168 132" fill="none" stroke="#ff2e63" stroke-width="7" />
+  </g>
+</svg>
+
+<style>
+  .mascot { width: 100%; height: auto; display: block; overflow: visible; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wag {
+      transform-box: fill-box;
+      transform-origin: 100% 100%;
+      animation: toto-wag 0.6s ease-in-out infinite alternate;
+    }
+    .tug {
+      animation: toto-tug 2.4s ease-in-out infinite;
+    }
+    @keyframes toto-wag {
+      from { transform: rotate(-10deg); }
+      to { transform: rotate(12deg); }
+    }
+    @keyframes toto-tug {
+      0%, 70%, 100% { transform: translateX(0); }
+      80% { transform: translateX(3px); }
+    }
+  }
+</style>
