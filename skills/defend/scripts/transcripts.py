@@ -8,8 +8,10 @@ Writes:
 Prints one summary line. No transcripts -> writes nothing, prints "transcripts: none".
 
 Hands-off: a user prompt is a "directive" when it is short ("continue", "do these tickets").
-Every file Claude edited is attributed to the prompt it followed; an area's hands_off is the share
-of its edits made after directives. High hands_off = the user never steered that area = explain it more.
+Each edit Claude made is weighed by the last NON-directive prompt before it in that session: under
+STEER_WORDS words (or none) = hands-off, so "continue" after a detailed spec still counts as steered.
+An area's hands_off is the share of its edits that were hands-off. High = explain it more.
+shortcut: edits made through Bash (sed, heredocs) are not seen; upgrade if courses misjudge areas.
 """
 import argparse, collections, json, re, sys, tempfile
 from pathlib import Path
@@ -17,6 +19,7 @@ from pathlib import Path
 PROJECTS = Path.home() / ".claude" / "projects"
 BATCH_CHARS = 60_000
 MAX_BATCHES = 6
+STEER_WORDS = 25
 EDIT_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 NESTED = {"src", "app", "lib", "packages", "crates", "apps", "internal", "pkg", "cmd", "skills"}
 SKIP_PROMPT = re.compile(r"^\s*(<|\[Request interrupted|Base directory for this skill|Caveat:)")
@@ -74,7 +77,7 @@ def area(path: str, cwd: str) -> str | None:
 
 def parse_session(path: Path, cwd: str):
     s = {"id": path.stem, "title": "", "start": "", "end": "", "prompts": [], "replies": [], "edits": []}
-    directive = False
+    steer = 0  # words in the last non-directive prompt
     try:
         lines = path.open(encoding="utf-8", errors="replace")
     except OSError:
@@ -101,7 +104,7 @@ def parse_session(path: Path, cwd: str):
                     fp = (b.get("input") or {}).get("file_path") or (b.get("input") or {}).get("notebook_path")
                     a = area(fp, cwd) if fp else None
                     if a:
-                        s["edits"].append((a, directive, fp))
+                        s["edits"].append((a, steer < STEER_WORDS, fp))
                 elif b.get("type") == "text" and b.get("text", "").strip():
                     s["replies"].append(b["text"].strip())
             continue
@@ -112,7 +115,8 @@ def parse_session(path: Path, cwd: str):
         text = text_of(content).strip()
         if text and not SKIP_PROMPT.match(text):
             s["prompts"].append(text)
-            directive = is_directive(text)
+            if not is_directive(text):
+                steer = len(text.split())
     return s
 
 
@@ -178,10 +182,14 @@ def self_test():
         (proj / "src" / "core").mkdir(parents=True)
         pdir.mkdir()
         rows = [
-            {"type": "user", "timestamp": "2026-01-01T00:00:00Z", "message": {"content": "Build the parser in src/core, keep it streaming because files are huge"}},
+            {"type": "user", "timestamp": "2026-01-01T00:00:00Z", "message": {"content": "Build the parser in src/core. Keep it streaming because input files are huge, "
+                                                                                  "emit tokens lazily, never load a whole file, and test it on a 2 GB fixture first please"}},
             {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Edit", "input": {"file_path": str(proj / "src/core/parse.py")}},
                                                           {"type": "text", "text": "Streaming parser done. key=sk-abcdefghijklmnopqrstuv"}]}},
             {"type": "user", "timestamp": "2026-01-02T00:00:00Z", "message": {"content": "continue"}},
+            {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Edit", "input": {"file_path": str(proj / "src/core/lex.py")}}]}},
+            {"type": "user", "message": {"content": "now add a ui for it"}},
+            {"type": "user", "message": {"content": "go"}},
             {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Write", "input": {"file_path": str(proj / "ui/app.tsx")}}]}},
             {"type": "user", "message": {"content": [{"type": "tool_result", "content": "ok"}]}},
         ]
@@ -189,7 +197,7 @@ def self_test():
         stats = run(str(proj), out, 10, pdir)
         by = {a["area"]: a["hands_off"] for a in stats["areas"]}
         assert by == {"ui": 1.0, "src/core": 0.0}, by
-        assert stats["sessions"] == 1 and stats["prompts"] == 2 and stats["directive_share"] == 0.5, stats
+        assert stats["sessions"] == 1 and stats["prompts"] == 4 and stats["directive_share"] == 0.5, stats
         b = (out / "transcripts" / "b1.md").read_text()
         assert "sk-abc" not in b and "[REDACTED]" in b, b
         assert "DIRECTIVE: continue" in b and "src/core/parse.py" in b, b
